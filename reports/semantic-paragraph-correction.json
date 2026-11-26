@@ -1,0 +1,24 @@
+{
+  "at_utc": "2026-11-26T14:17:51+00:00",
+  "chunk_id": "f541e0a02059c37c",
+  "model": "qwen3.8:latest",
+  "temperature": 0.1,
+  "thinking": false,
+  "source_pdf_page": 1285,
+  "pdf_source_typo": "Original PDF contains awkward punctuation and a 1/32rd printed fraction; the model response retains both 8 MiB mentions and 1/32rd.",
+  "source_token_checks": [
+    "admin_reserve_kbytes",
+    "sysctl_admin_reserve_kbytes",
+    "CAP_SYS_ADMIN",
+    "OVERCOMMIT_NEVER",
+    "init_admin_reserve()",
+    "__vm_enough_memory()",
+    "8 MiB",
+    "1/32rd",
+    "4.1"
+  ],
+  "replaced_translation": "- admin_reserve_kbytes – sysctl_admin_reserve_kbytes – 应为管理员（即具有相应权限的 CAP_SYS_ADMIN) 在 OVERCOMMIT_NEVER 模式。此值默认为 8 MiB，且永远不会超过 8 MiB。和 1 32rd 初始空闲页的数量，如 init_admin_reserve）。这会在 __vm_enough_memory），如果用户不具备系统管理权限，则从允许的分配大小中减去该值。在其他过度提交模式下，此值没有影响。参见第 4.1 有关过度提交模式的更多详细信息。",
+  "model_translation": "- admin_reserve_kbytes – sysctl_admin_reserve_kbytes – 在 OVERCOMMIT_NEVER 模式下，应为管理员（即拥有 CAP_SYS_ADMIN 能力的用户）保留的内存量。此值默认为 8 MiB 与初始空闲页数的 1/32rd 中的较小者，且永远不能超过 8 MiB，该值由 init_admin_reserve() 确定。此检查在 __vm_enough_memory() 中进行，如果用户不具备系统管理权限，则从允许的分配大小中减去此值。在其他过度提交模式下，此设置没有影响。有关过度提交模式的更多详细信息，请参阅第 4.1 节。",
+  "before_sha256": "b2cc70fde28dbbcac156b6836a9f46d5f854028cb8a3e3d2122435ec84ec3b55",
+  "after_sha256": "7b322900a076b37731a2569ebb85e7671285b2ae0c9300394981fecfcda28caa"
+}

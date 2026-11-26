@@ -1,0 +1,10 @@
+{
+  "at_utc": "2026-11-26T14:15:06+00:00",
+  "chunk_id": "bf288d291755e7a0",
+  "model": "qwen3.8:latest",
+  "backend": "ollama",
+  "temperature": 0.1,
+  "thinking": false,
+  "source_sentence": "We examine the parts of try_to_unmap() pertinent to adding swap entries in Listing 12-23 in Section 12.2.2.",
+  "model_translation": "我们在第12.2.2节的清单12-23中，考察了try_to_unmap()中与添加交换项相关的部分。"
+}

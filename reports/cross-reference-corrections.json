@@ -1,0 +1,1905 @@
+{
+  "generated_at_utc": "2026-11-26T14:13:54+00:00",
+  "changed_chunks": 80,
+  "changed_occurrences": 318,
+  "changes": [
+    {
+      "chunk_id": "0f3c7f1ca1ea0203",
+      "output_file": "work/translated/0f3c7f1ca1ea0203.md",
+      "replacements": [
+        {
+          "reference": "2-17",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-18",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-19",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "05fda1a85a2d430bf449d2400467e4429dadfe5920f168bd8db70fb646ef768d",
+      "after_sha256": "8eba648e8b9315e11e73f89b00cb3e7df7a285ad4ba763b4303ec0ffe39e7553"
+    },
+    {
+      "chunk_id": "575e08a9f2727103",
+      "output_file": "work/translated/575e08a9f2727103.md",
+      "replacements": [
+        {
+          "reference": "2-20",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "955ce3df523313d1304e08a430c90c9507f69a45b186343bdf1196ae6d633b87",
+      "after_sha256": "509d4cf56e78e74b1db3db96f5a61376ed270c990be734ac3821185616470e2d"
+    },
+    {
+      "chunk_id": "28499d0343edb56c",
+      "output_file": "work/translated/28499d0343edb56c.md",
+      "replacements": [
+        {
+          "reference": "2-74",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-74",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-75",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-76",
+          "occurrences": 1
+        },
+        {
+          "reference": "2-77",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "eee19588fb5e709e3beaa8acc76bfe395d2207c3aa34007ae489388a4eca7e0e",
+      "after_sha256": "14d7bd6f8e86acf7d964982621fd406d4aafbb311cbbf6564e5b77ce46737a64"
+    },
+    {
+      "chunk_id": "2a3c35c08df1170d",
+      "output_file": "work/translated/2a3c35c08df1170d.md",
+      "replacements": [
+        {
+          "reference": "3-23",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-24",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "09cd6631516b22dfb6ebe85ba8bfbff866dcbb4f6080647e4b36934b82696067",
+      "after_sha256": "301aea2a750c2ca1a1931b2a342ca19e8b3ce80764cc93237b701b7a602b2615"
+    },
+    {
+      "chunk_id": "ee95119435800974",
+      "output_file": "work/translated/ee95119435800974.md",
+      "replacements": [
+        {
+          "reference": "3-34",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-35",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-36",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-37",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "3d67b0d807e6737ace92203588e593cc50cdf86ef89a584e5735c9aec510a4b3",
+      "after_sha256": "08f1215fa1ff4a0e04a93519601b7b9b13b06342295f7a4347f7213c7e7d24c2"
+    },
+    {
+      "chunk_id": "18b190cb2e797c33",
+      "output_file": "work/translated/18b190cb2e797c33.md",
+      "replacements": [
+        {
+          "reference": "3-38",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-40",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d677d918b55ed50b802cf8f1e9455d3daad84f6223333696ab2085185908f0ef",
+      "after_sha256": "848b7937908f053c7dbc0a3dbb9d564a7abb20f62a4cb61b36750bdb31770efe"
+    },
+    {
+      "chunk_id": "f51b6087e41720b3",
+      "output_file": "work/translated/f51b6087e41720b3.md",
+      "replacements": [
+        {
+          "reference": "3-47",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-48",
+          "occurrences": 1
+        },
+        {
+          "reference": "3-49",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "68eab7e8f6092e3aabbae131c556fb076d17cd80646084ebf43375548a94421e",
+      "after_sha256": "ae0ac43e050624fda31a429b22a3c5c2530269f84984427d7b4c1c2b3675b0c1"
+    },
+    {
+      "chunk_id": "fd52267356148737",
+      "output_file": "work/translated/fd52267356148737.md",
+      "replacements": [
+        {
+          "reference": "4-21",
+          "occurrences": 1
+        },
+        {
+          "reference": "5-17",
+          "occurrences": 1
+        },
+        {
+          "reference": "5-18",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "02a70c17372d35ace9092e23ac678fa1044e5af61373fa6a837a56eb0919b409",
+      "after_sha256": "31cb388b86ecd6ba2d1ad761721d0cff59659a9bdc8fa2fa2c06583ddf59dbe5"
+    },
+    {
+      "chunk_id": "17eda0664b45fb03",
+      "output_file": "work/translated/17eda0664b45fb03.md",
+      "replacements": [
+        {
+          "reference": "8-21",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "158e878c00d22123abed81cf82bbf9e3901b964dbd3c859333e9bba6131089bd",
+      "after_sha256": "8c5485c4feb59add5d6068c238e9c734f8d5ac899a2572a690fd98416b34e223"
+    },
+    {
+      "chunk_id": "488f99e03dc9d550",
+      "output_file": "work/translated/488f99e03dc9d550.md",
+      "replacements": [
+        {
+          "reference": "8-14",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f98fe794b6f3170be30b2b882a184e92a3ade9052794d622cd271ab6a8d96b94",
+      "after_sha256": "1ff823281addcdc6409c77e9666fac3e2b0be005577984307b4ba7368f6c64af"
+    },
+    {
+      "chunk_id": "b0c6626016310fe7",
+      "output_file": "work/translated/b0c6626016310fe7.md",
+      "replacements": [
+        {
+          "reference": "8-24",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "6a2f3b411bde68ffbaeac2ce718c47f50a03704d0363d7b2ae75faf9a1f92eb4",
+      "after_sha256": "1e23c9b6bbb6333e1f8a7ac1e83d3a128c9fad0eaca364a7dc80d4fdc1b128c9"
+    },
+    {
+      "chunk_id": "d61e2e3afb2e9bc9",
+      "output_file": "work/translated/d61e2e3afb2e9bc9.md",
+      "replacements": [
+        {
+          "reference": "8-70",
+          "occurrences": 1
+        },
+        {
+          "reference": "8-70",
+          "occurrences": 1
+        },
+        {
+          "reference": "8-71",
+          "occurrences": 1
+        },
+        {
+          "reference": "8-72",
+          "occurrences": 1
+        },
+        {
+          "reference": "8-73",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "66d7826768a473bd6cd21cb0c004f1a6135d8a38dad93d0359d7d855b030478f",
+      "after_sha256": "77abb1f16c164a2fd292a0daa0f899460d84da9d947b6043b4d543c8605b20a0"
+    },
+    {
+      "chunk_id": "d4778e89b426dd72",
+      "output_file": "work/translated/d4778e89b426dd72.md",
+      "replacements": [
+        {
+          "reference": "9-16",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-17",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d78e1aad50b3d72434af088913e1a72003c67cb2cd37e7a8470a5edbf51bad6c",
+      "after_sha256": "067b4bcdfcd6b58dd7252566afc7e0de561fcfc815739408299bf1df341fc802"
+    },
+    {
+      "chunk_id": "2685f4262ef4e889",
+      "output_file": "work/translated/2685f4262ef4e889.md",
+      "replacements": [
+        {
+          "reference": "9-46",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-47",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-54",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-56",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-56",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-67",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "c03ff40f6de48aceca05116f1c5285e58f5429ac72ddcf24aaf8e8239210a1c8",
+      "after_sha256": "f974bf7d41db1d657209d76e85b1b3a7f3679d9eb81d316aa007ab713fca113b"
+    },
+    {
+      "chunk_id": "09ec9a13c95bdefe",
+      "output_file": "work/translated/09ec9a13c95bdefe.md",
+      "replacements": [
+        {
+          "reference": "9-48",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-49",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-51",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "a2a53e5b0155d26cf5f8111189d92d153d8ec611e4b8e2382d8fd9741355dc2d",
+      "after_sha256": "3ade2af2ac555beb4426100a7bacc863ba74b7a629cf8e5b2dfc9bdc4f9bf38e"
+    },
+    {
+      "chunk_id": "3af3b69e32da8272",
+      "output_file": "work/translated/3af3b69e32da8272.md",
+      "replacements": [
+        {
+          "reference": "9-44",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-44",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-60",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-60",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-67",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-68",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-69",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-69",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "efbb481a34e3f5b65c4d104711cb78cdb14b5d69c0c2586ea867b4c84a55130f",
+      "after_sha256": "b5db150a2f364c63890fa1f8ce3926d721deb19613c2a0aee599a5df2509c801"
+    },
+    {
+      "chunk_id": "aeda908c8c2861fb",
+      "output_file": "work/translated/aeda908c8c2861fb.md",
+      "replacements": [
+        {
+          "reference": "9-54",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-80",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "2788da0a82e96d09159256097cc9f9529fcd79e4ac62b6bb60490c0916f9e75e",
+      "after_sha256": "490fb2b88bf988240e2a08599dc82acbbad9bb00629055fd38f57b9a583742f0"
+    },
+    {
+      "chunk_id": "7ae094fbff59afce",
+      "output_file": "work/translated/7ae094fbff59afce.md",
+      "replacements": [
+        {
+          "reference": "9-80",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-81",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-82",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-88",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "cfd2d7d609a72911aaf4714e0d734d105e7cb7f6605e30cf6a0c7dad4a2e4394",
+      "after_sha256": "4619c4c640718a236cd1c21e2e8a3d55d85e558fc41f4008eab1ef33e1537002"
+    },
+    {
+      "chunk_id": "48a2935f019c6715",
+      "output_file": "work/translated/48a2935f019c6715.md",
+      "replacements": [
+        {
+          "reference": "9-91",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-92",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "6b9674a231e0ab6f18abc58859aab2390af7f033826506cec62d126e001a9461",
+      "after_sha256": "fce7fc383b85e2604cb207a59544ee4436012299c114e3bebfd721ae6e8bfa52"
+    },
+    {
+      "chunk_id": "35151af2c59b61b4",
+      "output_file": "work/translated/35151af2c59b61b4.md",
+      "replacements": [
+        {
+          "reference": "9-93",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-94",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-95",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-96",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-96",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-98",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f425c1c66899732857a1b80d7072e358d59eca6ef64370380bbff40b3291b806",
+      "after_sha256": "e07fc0218eddeffb45fc8a01872479aa1d82d342d411b9150cff1a56452e3187"
+    },
+    {
+      "chunk_id": "df3ee896ac49f3f9",
+      "output_file": "work/translated/df3ee896ac49f3f9.md",
+      "replacements": [
+        {
+          "reference": "9-102",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-102",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-103",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-103",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-104",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-106",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-146",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "2452819b1bdbfc14e821ca19ef2e1668e3657536f7f0e774f2f7397efa0155e2",
+      "after_sha256": "af411b4e6ebcad9772e7303460a1b25a82714b5398acf964bf041ec1d45a096e"
+    },
+    {
+      "chunk_id": "b897b475dd45a433",
+      "output_file": "work/translated/b897b475dd45a433.md",
+      "replacements": [
+        {
+          "reference": "7-54",
+          "occurrences": 1
+        },
+        {
+          "reference": "7-59",
+          "occurrences": 1
+        },
+        {
+          "reference": "7-79",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-110",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-111",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-112",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-113",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ab72cb49dc580071a502827dd99830cbbc3a83d357e0b52a13f52f1626f80f0a",
+      "after_sha256": "41da5fb452e978ef4769752018513ab9518bba28feb448616f01b9ad333fd50b"
+    },
+    {
+      "chunk_id": "e3a14581f94b1aef",
+      "output_file": "work/translated/e3a14581f94b1aef.md",
+      "replacements": [
+        {
+          "reference": "9-137",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-143",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-144",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-145",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-146",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-147",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-147",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-148",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-149",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d021ed452028213be4ac582e8c0091f5168bb0cd86d0cb021c74528e505c3260",
+      "after_sha256": "b9cc3b51ed91fbc592257bb72cddc3193715a0c1fcb62ae228126d97d506ca17"
+    },
+    {
+      "chunk_id": "5b4808bfa7ba815f",
+      "output_file": "work/translated/5b4808bfa7ba815f.md",
+      "replacements": [
+        {
+          "reference": "10-3",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-4",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-5",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-6",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-7",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-8",
+          "occurrences": 1
+        },
+        {
+          "reference": "6-31",
+          "occurrences": 1
+        },
+        {
+          "reference": "6-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-35",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-84",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "812d7056c926b74b057cbaca623b9ed205cd6fdc6794ff82c738a9d8ed132a7e",
+      "after_sha256": "1e667a10b0726db503133113d006abb68fb8b60ea825df934baa38701b9b1921"
+    },
+    {
+      "chunk_id": "b8aad90b2a4ec641",
+      "output_file": "work/translated/b8aad90b2a4ec641.md",
+      "replacements": [
+        {
+          "reference": "10-1",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-26",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-8",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-9",
+          "occurrences": 1
+        },
+        {
+          "reference": "6-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "6-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-146",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "14003ae257d1a1d6252530ea09adc3f3c32b8d13f374355801540183e897af0a",
+      "after_sha256": "12c543b280501e03b20d819ca9a482748bacc3e1c21a6443296b07b211abf921"
+    },
+    {
+      "chunk_id": "27dd61c92ee6f535",
+      "output_file": "work/translated/27dd61c92ee6f535.md",
+      "replacements": [
+        {
+          "reference": "10-14",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-15",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-16",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-19",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-79",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "00ad85114ff3df17bd19645be0e74eaaf8c70be0de98a43dfb90b7fa3c545ace",
+      "after_sha256": "cc3f9ccf350f2493e16407386773bc72103c87ff7c36d5ab5507235e81022a3a"
+    },
+    {
+      "chunk_id": "cb87cc224414cc80",
+      "output_file": "work/translated/cb87cc224414cc80.md",
+      "replacements": [
+        {
+          "reference": "10-24",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-25",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "673553240fc716f7da7250978c5ad221d1e338fea4a9e1148015fe2838ba4d07",
+      "after_sha256": "b066fd3ac9e98bae7821e9ac3b7ea1edb39bed9831b1d5706a440bead615a313"
+    },
+    {
+      "chunk_id": "ef2fcc96db647cb5",
+      "output_file": "work/translated/ef2fcc96db647cb5.md",
+      "replacements": [
+        {
+          "reference": "10-30",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-8",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "be6ca2186cc8642b2e603b8be366542a36119126d3c5e800d729646e00d7bdca",
+      "after_sha256": "e67b632d7cc8ab8d7f8697584d6c02ec3bb68cbb56a6c93fcce3d12af807d173"
+    },
+    {
+      "chunk_id": "96f03d807efc556d",
+      "output_file": "work/translated/96f03d807efc556d.md",
+      "replacements": [
+        {
+          "reference": "10-2",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-46",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-48",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-49",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-50",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-56",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-57",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "4653da3daca4be9379fda6868db5de44b686d112772c024a88c4ea1fd044dc01",
+      "after_sha256": "8c67b8bbf4ff9a9f601bcbc53ae6a0a577d71742b721eee1cd7c15df4cc0eacc"
+    },
+    {
+      "chunk_id": "14fe486c5e1b6e55",
+      "output_file": "work/translated/14fe486c5e1b6e55.md",
+      "replacements": [
+        {
+          "reference": "10-78",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-82",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-82",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-83",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-84",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-84",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-85",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-86",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-92",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-97",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "07247ea17f54ff596ea489d54fd812a261e8825e6bacedd4ff5ead5da302ffb5",
+      "after_sha256": "f2af0de54891b80458bcfbfc76efea5f5deb4f1585279a381613e7247f65b746"
+    },
+    {
+      "chunk_id": "37d34c948662274a",
+      "output_file": "work/translated/37d34c948662274a.md",
+      "replacements": [
+        {
+          "reference": "10-86",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "44f8d1f5a94e77ae6e56135b1394b07542979a4b459b50f0d724954b99d73e4a",
+      "after_sha256": "bef22a442a80a40c413b7844f6df5b2099d582b4ab035fd6da90c478f1a7a7d1"
+    },
+    {
+      "chunk_id": "45b80f65ae0b71f9",
+      "output_file": "work/translated/45b80f65ae0b71f9.md",
+      "replacements": [
+        {
+          "reference": "10-80",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-86",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-87",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "9c2621ea0a893bc2e014eefd7b71672e7e308b98c1c4e7510c923bce8aa90941",
+      "after_sha256": "7e8c8ab89e213fc752c66299dd96cc36d0726ccb533566909ecaa55de5931009"
+    },
+    {
+      "chunk_id": "4c37a2256db61be1",
+      "output_file": "work/translated/4c37a2256db61be1.md",
+      "replacements": [
+        {
+          "reference": "10-90",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ddc762aa81f5537d110991bbe8b6c2e81683b8212a4de14a9d8de3c193d0b1e4",
+      "after_sha256": "e71fab51c69f17aa893371115061146c1653d435c41341ded9d610e5d27804ca"
+    },
+    {
+      "chunk_id": "283f1b6a5647d6b9",
+      "output_file": "work/translated/283f1b6a5647d6b9.md",
+      "replacements": [
+        {
+          "reference": "10-91",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-92",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "1da5eba95dc3696600ae502803fae30e469119178587af448cea79a7eccc817d",
+      "after_sha256": "565771d3e87b222c9a71206a05770db628e20c376fdbc1050eb8930f7247a08f"
+    },
+    {
+      "chunk_id": "a18900dbf5e9c9ee",
+      "output_file": "work/translated/a18900dbf5e9c9ee.md",
+      "replacements": [
+        {
+          "reference": "11-2",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-26",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-74",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "37fd69bec20f77d0eab4b3c80ec94458f047ee17817c52cd4a17327a71d33614",
+      "after_sha256": "a55252e9d9de69efb945b78ec31a9e3be68d12b52087b4faf4f67cbc67e47198"
+    },
+    {
+      "chunk_id": "282dc3edeea23531",
+      "output_file": "work/translated/282dc3edeea23531.md",
+      "replacements": [
+        {
+          "reference": "11-2",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-23",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-24",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-25",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-46",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d1ef2b18cf677db71cb2e1682fa3bb61d12db80556c911acc1437e9c4824793a",
+      "after_sha256": "7d46e15459c2c8456225ec69448ae72a92a298e7e8f3c56850a3985b1c0fe988"
+    },
+    {
+      "chunk_id": "e81692eb17d6e7d6",
+      "output_file": "work/translated/e81692eb17d6e7d6.md",
+      "replacements": [
+        {
+          "reference": "11-27",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-28",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-30",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "3645175af6ce751fca7e2068e066321a5bc8b75c963ce0ca84bd3432dcf0c87d",
+      "after_sha256": "2e866f579367e222933ec7009615d6087002b39704e52063ae08b0e82b4c4975"
+    },
+    {
+      "chunk_id": "eb147a58a474cd25",
+      "output_file": "work/translated/eb147a58a474cd25.md",
+      "replacements": [
+        {
+          "reference": "11-34",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-34",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-35",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-38",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-41",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-42",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-56",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-79",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "fb2540f71370ca4fd6d67eb9145d15e5f8aa21ff7db208d2ffaa66695da6cad5",
+      "after_sha256": "eb0fbdbaebebd75114c34871cbb31d1e2ff0304141f66dd05df012cf5266e0ba"
+    },
+    {
+      "chunk_id": "02c61fda7852b7d7",
+      "output_file": "work/translated/02c61fda7852b7d7.md",
+      "replacements": [
+        {
+          "reference": "11-45",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-50",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-57",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-63",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-75",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "2a9ab4d86cf5f81aca83634f3b53ba6f8626c0bd388f0564d247bf808b68acc7",
+      "after_sha256": "1c4b7c3554887bf59a4fb01ab509cda53771da34f2425cbf8c5f5dc7c9eb20d6"
+    },
+    {
+      "chunk_id": "6082fc614c03e76a",
+      "output_file": "work/translated/6082fc614c03e76a.md",
+      "replacements": [
+        {
+          "reference": "11-67",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-68",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-70",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-71",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-92",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "a7b1fcf50b8019e78325e9250a03e8afc0f4c52bfaaf28bc6265adbed29d32b8",
+      "after_sha256": "b84572f091a92d082abcae2b86b049f0d145dcbe0808b1572b15b000f6108dd3"
+    },
+    {
+      "chunk_id": "b8deddc78f6e43dc",
+      "output_file": "work/translated/b8deddc78f6e43dc.md",
+      "replacements": [
+        {
+          "reference": "11-68",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-69",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-69",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-73",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-31",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "8049a10bed5feb8bce3cec2c3b78bf19e4e841b232eb2f6d25a12149055ac358",
+      "after_sha256": "cf54681b0cd35ae167926aa794cd6ef8865d2ab489ef37acfa2b561b05b7dacf"
+    },
+    {
+      "chunk_id": "e5b9273269384f10",
+      "output_file": "work/translated/e5b9273269384f10.md",
+      "replacements": [
+        {
+          "reference": "11-63",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f86225a6f7f7bb50e24be5a9acb2350a0a8c912c81dbe9c790662e20286671a2",
+      "after_sha256": "4700e58727733527d6a0f7fe5dccd657b66acf2bee028fb4e6bb5bec6d66b380"
+    },
+    {
+      "chunk_id": "0b8f37f2e5766b51",
+      "output_file": "work/translated/0b8f37f2e5766b51.md",
+      "replacements": [
+        {
+          "reference": "11-88",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-14",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-33",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-34",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-35",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-40",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "c57461aeb2276f80f992d40c5fae3fbcf72aea002540b0aa591cc2e5c1311643",
+      "after_sha256": "17b6f740dba354901ad693a2f563bd15351a02e1e415b58fc3467aae69fe2f63"
+    },
+    {
+      "chunk_id": "2c6cdcacb2dc5bc9",
+      "output_file": "work/translated/2c6cdcacb2dc5bc9.md",
+      "replacements": [
+        {
+          "reference": "12-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-49",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "661f33131d920430efb4df45ed92e5fca9a5aeeb952c7e19c92b0017d4f0b34b",
+      "after_sha256": "1aa54449ece608c1998552c83fc13f5ba05b60c34fabb096385823d09c0e2ff0"
+    },
+    {
+      "chunk_id": "7b7d3ba941afd6e8",
+      "output_file": "work/translated/7b7d3ba941afd6e8.md",
+      "replacements": [
+        {
+          "reference": "12-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-41",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-42",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-48",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f23cbcf4943da42a2bdc8dedb181af391b4bf7348d39ac711c9a02a367deccc6",
+      "after_sha256": "cc67ffbf7cb00f563bffeee78ce81b0a2d97f8ea6ffd6f5cdb193be0c02d9a84"
+    },
+    {
+      "chunk_id": "5e52fbacf9cde2dd",
+      "output_file": "work/translated/5e52fbacf9cde2dd.md",
+      "replacements": [
+        {
+          "reference": "11-88",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-43",
+          "occurrences": 2
+        },
+        {
+          "reference": "9-49",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "19f354860491ee06c760860e6eab528dc60431be94aab6c391cde84ffcb02a4d",
+      "after_sha256": "519be94fb04ff001411e416a66bbe73f516a6c286cc99c93f4320b8b24c396e1"
+    },
+    {
+      "chunk_id": "42081202ce9e1d46",
+      "output_file": "work/translated/42081202ce9e1d46.md",
+      "replacements": [
+        {
+          "reference": "12-41",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-45",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-47",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-48",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-49",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-50",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "81b5a89b6f94d9a66754b80481b50d4912a01c8a118e2ea8414f0f853fa95ae9",
+      "after_sha256": "f1aa9466b77f52ad9c435b7108d9d046bdadea7018ced1fd259f77f435a72ee7"
+    },
+    {
+      "chunk_id": "ef2e6d7278915c25",
+      "output_file": "work/translated/ef2e6d7278915c25.md",
+      "replacements": [
+        {
+          "reference": "12-51",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d03506397cf731d019f96316333e4243ba9479cbbb609593f6e25443f65da804",
+      "after_sha256": "509660cf400b05c1c669fd75af832dc4502400a0d3def16687baebc4c438eb08"
+    },
+    {
+      "chunk_id": "818adbcdb8fc49af",
+      "output_file": "work/translated/818adbcdb8fc49af.md",
+      "replacements": [
+        {
+          "reference": "13-2",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "6041b0f9aa0b70da4bd7a43265f583bbe9f7a89c5cd7047de8fd87fc43cc5a52",
+      "after_sha256": "34de77ecf22a9444e653068eb3c194c47fc9de06744414301d1756b93170aa62"
+    },
+    {
+      "chunk_id": "03d21ba28059771b",
+      "output_file": "work/translated/03d21ba28059771b.md",
+      "replacements": [
+        {
+          "reference": "13-10",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-15",
+          "occurrences": 2
+        },
+        {
+          "reference": "13-5",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-6",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-7",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-9",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "53f25691f6cd02dc456b6b8f0fb5e6e2cb3d23d366a36a8e965422636a26ff31",
+      "after_sha256": "2d35c773ffcac635e7b081b7b3f67857ea322cbf3280af6d52a6587cc6121bf8"
+    },
+    {
+      "chunk_id": "8eb204c507488ede",
+      "output_file": "work/translated/8eb204c507488ede.md",
+      "replacements": [
+        {
+          "reference": "13-13",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-13",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-14",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ad6587a08edf49d4eb3dc77e1ee675eb976079587e260b94d8a2a6370eddf619",
+      "after_sha256": "94a506aff72d5b9cf5f7fab14715f5b38423f9d4ec7ec5bdebf2ee96eec60340"
+    },
+    {
+      "chunk_id": "3a842b5391a2ef01",
+      "output_file": "work/translated/3a842b5391a2ef01.md",
+      "replacements": [
+        {
+          "reference": "13-17",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-20",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-21",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-21",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-23",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-24",
+          "occurrences": 2
+        },
+        {
+          "reference": "13-24",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-27",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "fcd34ffb965f5657ea8c57971fb68bc729fb9a1a3c9c407b1404f7923bcdeec8",
+      "after_sha256": "859c371efbcaa48cc04df0e1c0fcee726900b32d09bf1e793557381e5ca01cd2"
+    },
+    {
+      "chunk_id": "08585bce4d24eedc",
+      "output_file": "work/translated/08585bce4d24eedc.md",
+      "replacements": [
+        {
+          "reference": "13-23",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-25",
+          "occurrences": 1
+        },
+        {
+          "reference": "13-26",
+          "occurrences": 2
+        },
+        {
+          "reference": "13-27",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d1da48c05c60f47190e0cb2ce860c2856cb4208d4ce2ac97048888b9f1e02a55",
+      "after_sha256": "32088da6523924966514a67875b53d2d10f5fc03fa20f1b13ce473eec6a98758"
+    },
+    {
+      "chunk_id": "4593f40a03909d5e",
+      "output_file": "work/translated/4593f40a03909d5e.md",
+      "replacements": [
+        {
+          "reference": "14-6",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-7",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ab79f600462e699204ab68b724d44685839035ca588bbf4165c354c8742288e7",
+      "after_sha256": "2af70aae72dc7ef9dfce96fe76cd66320a64d8f60a58e9842869c52cdc9b9528"
+    },
+    {
+      "chunk_id": "9b3ab35aa21b741d",
+      "output_file": "work/translated/9b3ab35aa21b741d.md",
+      "replacements": [
+        {
+          "reference": "14-8",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-9",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "dbc9d147a1c80a5686219c36173abb0c108f32154899e0a7b0f8994a104e36ec",
+      "after_sha256": "f7e3117c99dde9915728fe6bc4fd2df33d5243412b33405bbf13391c92ad9a98"
+    },
+    {
+      "chunk_id": "be953eeb35cbad02",
+      "output_file": "work/translated/be953eeb35cbad02.md",
+      "replacements": [
+        {
+          "reference": "14-10",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-11",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "20207f1372b9b797a8a49b220a1cfe46208d61c5b52cbb1b0799d91e9a728ba3",
+      "after_sha256": "26234149544aeb1d4dc97aae008fc8f0b62e88b39cb82672723ab9edf3715d9a"
+    },
+    {
+      "chunk_id": "e5a62f3690d37c6f",
+      "output_file": "work/translated/e5a62f3690d37c6f.md",
+      "replacements": [
+        {
+          "reference": "14-19",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-20",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-21",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "e4576a6f190cebce3270d8e4bf3e1b8382e9b78c5e4e8a014de75d346ef16aa1",
+      "after_sha256": "f0e9fc27fa709c04857afbeff694a71f1073831bd003c9a208647e2a77ba1bf9"
+    },
+    {
+      "chunk_id": "623ae4aa408ea806",
+      "output_file": "work/translated/623ae4aa408ea806.md",
+      "replacements": [
+        {
+          "reference": "14-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-23",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-24",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-25",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "bb26f80ff11a38be0a254592fbaf3b8441aa5e03aa428735043959df92fc2dd9",
+      "after_sha256": "a8a54b9bdfb07e05fae9def913d30fbe4fb816abd942d1bf84c061a08260fc72"
+    },
+    {
+      "chunk_id": "78427d87ee07833d",
+      "output_file": "work/translated/78427d87ee07833d.md",
+      "replacements": [
+        {
+          "reference": "14-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-40",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "8d7a2c602159c35978e20eaac5b587ee5552024eaf6b3af54c09a2033e5d5d87",
+      "after_sha256": "89eb272406b93ca9abf9a1fb246383166da734a975d88982a7f4cf3e452e7884"
+    },
+    {
+      "chunk_id": "eb28f933d1b2e113",
+      "output_file": "work/translated/eb28f933d1b2e113.md",
+      "replacements": [
+        {
+          "reference": "14-41",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "7d9611078ad52b8c2553ff9e2d2befa48ff87674b8344023c1336cc59f49187a",
+      "after_sha256": "f61795cabeda61b78e628214933f529ddd25a13ec2991eb577fadb69c2f64539"
+    },
+    {
+      "chunk_id": "5359975faaaf5390",
+      "output_file": "work/translated/5359975faaaf5390.md",
+      "replacements": [
+        {
+          "reference": "11-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-41",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-41",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-42",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "5a13db790ed7834c05a7d3fca5675f05a1f10102e73a97b7b3a4502af0ffc4e3",
+      "after_sha256": "47a572390f7ee15c82ff01bc3b85c515b41405596759ccc3e022da794c71d2b9"
+    },
+    {
+      "chunk_id": "aa9e6c1d45533f63",
+      "output_file": "work/translated/aa9e6c1d45533f63.md",
+      "replacements": [
+        {
+          "reference": "2-53",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "13e60f05e32d82ad3ef8962806debbfdef4655380e2a47011a0eed28b8db02ba",
+      "after_sha256": "8f38211ab310674ce58097ceb70a620cffe237dc1aae062b2ae8f3ccf4b9ab99"
+    },
+    {
+      "chunk_id": "8be98355a847b502",
+      "output_file": "work/translated/8be98355a847b502.md",
+      "replacements": [
+        {
+          "reference": "3-5",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "147adcb6a1c57f6de53dd9f503bff45a3ebf3e92a8c0b1fefec2fd33dee8328a",
+      "after_sha256": "75713bb11045401f69804147f71840a6ad92622ed4599a1602b70e6254a4d726"
+    },
+    {
+      "chunk_id": "a72778380b2c9f6d",
+      "output_file": "work/translated/a72778380b2c9f6d.md",
+      "replacements": [
+        {
+          "reference": "6-25",
+          "occurrences": 1
+        },
+        {
+          "reference": "7-20",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "04c2d368cb31fe6d5d1792c24a4d6f176693df048b852d44876962a63ef42f1c",
+      "after_sha256": "f1d84328f7815b5337dad4ad776fdc226191b9424eb23811839f84d40fb6fa8b"
+    },
+    {
+      "chunk_id": "b62ddebff3b2cc2b",
+      "output_file": "work/translated/b62ddebff3b2cc2b.md",
+      "replacements": [
+        {
+          "reference": "9-60",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-61",
+          "occurrences": 1
+        },
+        {
+          "reference": "9-63",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "91606bffff781000c40d86ffea790e6ee3a03d8b9465a1d903d120688715dfcc",
+      "after_sha256": "d1f13fcdd9c22ef871cd6b660eb997ecf5ecc30da9b6c26dcbc0ff5dfe21fe78"
+    },
+    {
+      "chunk_id": "de99129367b812ba",
+      "output_file": "work/translated/de99129367b812ba.md",
+      "replacements": [
+        {
+          "reference": "10-17",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-68",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-71",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f883d5f1710bd9569665a7bf4b97d4cd077e58ec21d1d4b56b3d9a7c645631a6",
+      "after_sha256": "080cdc4388266a6d9f9ffba1344908ca48f367911fbe2c6abc298d92b3cb4b41"
+    },
+    {
+      "chunk_id": "b4a262eec5ab0ec1",
+      "output_file": "work/translated/b4a262eec5ab0ec1.md",
+      "replacements": [
+        {
+          "reference": "10-22",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-38",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-55",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-74",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ce8c4eb55f1f668238e3ac1626cdb5329115ecc7f5af1b78d85f68a169001724",
+      "after_sha256": "268c5139983692e644ab488bff436edbbaaece2efd67fa99cea8b51b2f8cbd18"
+    },
+    {
+      "chunk_id": "1dcf035656c808f6",
+      "output_file": "work/translated/1dcf035656c808f6.md",
+      "replacements": [
+        {
+          "reference": "10-37",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "1a2216271ded0eac1c7c5690acf354c84b1dff29708664ff47e073cec85dc751",
+      "after_sha256": "40470e40efb066c28ce82723b673086dc3a726c29d330683c848b09dc73dd765"
+    },
+    {
+      "chunk_id": "5bdb74af3bf71322",
+      "output_file": "work/translated/5bdb74af3bf71322.md",
+      "replacements": [
+        {
+          "reference": "10-24",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-38",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-43",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f6d12fd57d303f5207bef5a0cc331a50df1169467f22a69f2b776bbf775c2e2c",
+      "after_sha256": "d3a4ce83e95f41edb10fc1bf0fdf80e856d177377468e4c6487068c12b04ef97"
+    },
+    {
+      "chunk_id": "d2a5ac015f328c5a",
+      "output_file": "work/translated/d2a5ac015f328c5a.md",
+      "replacements": [
+        {
+          "reference": "10-29",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-29",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "d220ea8b1bd2011e12b5d478faefe8f2970f785a4d8abaa37b1b85270ea4e1a4",
+      "after_sha256": "341d49c5e125893159fe646546e643027de286ce11e3afda1009522c0a078c81"
+    },
+    {
+      "chunk_id": "9491c0ab3126b080",
+      "output_file": "work/translated/9491c0ab3126b080.md",
+      "replacements": [
+        {
+          "reference": "10-79",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-96",
+          "occurrences": 1
+        },
+        {
+          "reference": "10-97",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "44f800e17194bc8c5aa7b282b912877085a46c73c5b39079caaefb2e8296f9b5",
+      "after_sha256": "b0046af1c521dd0f4b350e9a6b9538f052ad980533cd98ca4076c99c7b4414d1"
+    },
+    {
+      "chunk_id": "1f36a861b5c9f84f",
+      "output_file": "work/translated/1f36a861b5c9f84f.md",
+      "replacements": [
+        {
+          "reference": "2-59",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "36a777ee73f2ae9f27554d6d1a72cd6970ae1d8f3d0abb80518a7b29862449b3",
+      "after_sha256": "e3287229bf16c0d92b3ce56836f8464ec218df05c4721f49fa04e182e2e4452c"
+    },
+    {
+      "chunk_id": "e78845f2e798352a",
+      "output_file": "work/translated/e78845f2e798352a.md",
+      "replacements": [
+        {
+          "reference": "11-36",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-37",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-40",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-44",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-57",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "c79bf64cd13c994e4c764f75df9d59556dda86959b5a7484bab6ac78899e31df",
+      "after_sha256": "b49625b3ccc74e6cdc7bb3bfb7d51563fe722b36f39287b60ffe0e01381aaa60"
+    },
+    {
+      "chunk_id": "fca45917e66168c9",
+      "output_file": "work/translated/fca45917e66168c9.md",
+      "replacements": [
+        {
+          "reference": "11-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-47",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-56",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "a6995fd56d637a6f9eda09c802ea7aa3fc7d9f57157d7d8015cd38531d80de05",
+      "after_sha256": "1c7055dee1b5aff85afbc44fa46e89dfeff25a43cd8f026171e30aec74a4bcb2"
+    },
+    {
+      "chunk_id": "52ae88931e569d32",
+      "output_file": "work/translated/52ae88931e569d32.md",
+      "replacements": [
+        {
+          "reference": "11-40",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-50",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-51",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-51",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "fa36eb9edbcfda5d46346197c1b17a21bdba3f0bf2f213a2261aa35bda891cb1",
+      "after_sha256": "ae17c065112b4df198b31b58bf3659f4721d667dcfe62f811c1656e1dab7eb31"
+    },
+    {
+      "chunk_id": "8bbbff42676328c9",
+      "output_file": "work/translated/8bbbff42676328c9.md",
+      "replacements": [
+        {
+          "reference": "10-35",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-110",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-39",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-57",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-60",
+          "occurrences": 2
+        },
+        {
+          "reference": "11-61",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-62",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-63",
+          "occurrences": 1
+        },
+        {
+          "reference": "11-75",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "69c91916a5c469f8d93de5303a0c33c64825b5ca415a6b66ed91a6ab32aecb47",
+      "after_sha256": "cb5a53b04eb857da0f048e0f6294f411f1da452de501d16f0d3a31f3d3ce8c14"
+    },
+    {
+      "chunk_id": "fc909b469ab89307",
+      "output_file": "work/translated/fc909b469ab89307.md",
+      "replacements": [
+        {
+          "reference": "11-88",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "3da8e8a24ead0096937c2de4b72465a69257ae7dcb11901fbd5fe442d93eb7f1",
+      "after_sha256": "8db4b7a48e95162642198d5052427af9473ff331aa5d6a92883ac36686ba720c"
+    },
+    {
+      "chunk_id": "bf288d291755e7a0",
+      "output_file": "work/translated/bf288d291755e7a0.md",
+      "replacements": [
+        {
+          "reference": "11-63",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-16",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-18",
+          "occurrences": 1
+        },
+        {
+          "reference": "12-20",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "d6563d9192520f9bca568b8f53a7f31816f615a600ba36d8ae712e7ca7051e62",
+      "after_sha256": "b26a683816435d6e0d17d3f6ed5cce69c23d0893f3db02457f567aa52ecd8dbb"
+    },
+    {
+      "chunk_id": "e6b94d8e025d34a8",
+      "output_file": "work/translated/e6b94d8e025d34a8.md",
+      "replacements": [
+        {
+          "reference": "14-26",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-27",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-28",
+          "occurrences": 1
+        },
+        {
+          "reference": "14-29",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "06846840fa711989a74a9b457d045a62854d9c35b9b09bf15ac4070f6b8072fe",
+      "after_sha256": "2a65bc44db865a77c6f59ed20e0b7d49db57fd1ad8f01885cd43e701773a7750"
+    },
+    {
+      "chunk_id": "f541e0a02059c37c",
+      "output_file": "work/translated/f541e0a02059c37c.md",
+      "replacements": [
+        {
+          "reference": "14-34",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "b933ab2ffeca5c527eb32669a7eaad74ccb3bc6dc2e0bc71f9f7dbee90f350fc",
+      "after_sha256": "b2cc70fde28dbbcac156b6836a9f46d5f854028cb8a3e3d2122435ec84ec3b55"
+    }
+  ],
+  "ambiguous_references": [
+    {
+      "chunk_id": "1ab22d8a688a933f",
+      "reference": "2-2"
+    },
+    {
+      "chunk_id": "b7ad3c4079837fe9",
+      "reference": "2-3"
+    },
+    {
+      "chunk_id": "5980b3d740f04f41",
+      "reference": "3-1"
+    },
+    {
+      "chunk_id": "8218519315dedadc",
+      "reference": "4-1"
+    },
+    {
+      "chunk_id": "cbf76cc7660c78d5",
+      "reference": "5-1"
+    },
+    {
+      "chunk_id": "ab4e86c2b9593862",
+      "reference": "6-1"
+    },
+    {
+      "chunk_id": "4656096769ef6815",
+      "reference": "9-1"
+    },
+    {
+      "chunk_id": "256a99bffba31c3a",
+      "reference": "9-3"
+    },
+    {
+      "chunk_id": "a866e17c14e8d958",
+      "reference": "11-2"
+    },
+    {
+      "chunk_id": "a866e17c14e8d958",
+      "reference": "11-3"
+    },
+    {
+      "chunk_id": "b9b28be1c18ce928",
+      "reference": "13-1"
+    }
+  ]
+}

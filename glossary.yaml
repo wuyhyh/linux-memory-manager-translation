@@ -1,0 +1,75 @@
+version: 1
+first_occurrence_style: "中文（English）"
+terms:
+  memory management subsystem: 内存管理子系统
+  Linux kernel: Linux 内核
+  userspace: 用户空间
+  userland: 用户态
+  physical memory: 物理内存
+  virtual memory: 虚拟内存
+  physical address: 物理地址
+  virtual address: 虚拟地址
+  address space: 地址空间
+  process address space: 进程地址空间
+  page: 页
+  page frame: 页框
+  page frame number: 页框号
+  folio: 页簇
+  page table: 页表
+  page table entry: 页表项
+  direct mapping: 直接映射
+  virtual memory area: 虚拟内存区域
+  memory mapping: 内存映射
+  page fault: 缺页异常
+  reverse mapping: 反向映射
+  page cache: 页缓存
+  writeback: 回写
+  dirty page: 脏页
+  dirty throttling: 脏页写入限速
+  reclaim: 内存回收
+  direct reclaim: 直接回收
+  memory pressure: 内存压力
+  swap: 交换空间
+  swap memory: 交换内存
+  out of memory: 内存不足
+  OOM killer: OOM 杀手
+  buddy allocator: 伙伴分配器
+  slab allocator: slab 分配器
+  per-CPU: 每 CPU
+  NUMA node: NUMA 节点
+  zone: 内存区
+  watermark: 水位线
+  migrate type: 迁移类型
+  page flag: 页标志
+  reference count: 引用计数
+  copy-on-write: 写时复制
+  read-ahead: 预读
+  memory barrier: 内存屏障
+  translation lookaside buffer: 快表
+  kernel source: 内核源码
+  C programming language: C 编程语言
+protected_terms:
+  - Linux
+  - C
+  - RAM
+  - DRAM
+  - NUMA
+  - CPU
+  - PFN
+  - GFP
+  - VMA
+  - OOM
+  - TLB
+  - VFS
+  - MMU
+  - RCU
+  - kswapd
+  - struct page
+  - struct folio
+  - mm_struct
+  - vmalloc
+  - mmap
+  - brk
+  - malloc
+  - madvise
+  - procfs

@@ -1,0 +1,34 @@
+# Python environment
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Original books
+*.pdf
+
+# Intermediate translation data
+work/
+
+# Runtime logs and temporary backups
+logs/
+backups/
+benchmarks/
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Translation deliverables are tracked:
+# output/
+# images/
+# reports/

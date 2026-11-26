@@ -1,0 +1,118 @@
+{
+  "generated_at_utc": "2026-11-26T14:15:06+00:00",
+  "changed_chunks": 8,
+  "changes": [
+    {
+      "chunk_id": "2af73a3e721f3d40",
+      "output_file": "work/translated/2af73a3e721f3d40.md",
+      "replacements": [
+        {
+          "source_token": "MAP_NONBLOCK",
+          "from": "MAP_NONLOCK",
+          "to": "MAP_NONBLOCK",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "f541081985f45960129753a02f7458fec4f8525dabcad07f2ec7de1082cf78a8",
+      "after_sha256": "cbaf653425b5e3817051da45170566df9af56f5cfe5be6e46a0ec8ecdc03daa0"
+    },
+    {
+      "chunk_id": "5613d27ea772a921",
+      "output_file": "work/translated/5613d27ea772a921.md",
+      "replacements": [
+        {
+          "source_token": "ex_handler_default()",
+          "from": "后者调用 ex_fixup_addr() 来修复出错的指令指针",
+          "to": "后者调用 ex_handler_default()，该函数使用 ex_fixup_addr() 来修复出错的指令指针",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "ac204068fa5db6c344c52bba7867c16c89d8f39c7713be1d1652d30bb69f337e",
+      "after_sha256": "28dcc8747f9a02b4e3dc50c3639c993d7841ac7987efe56fdf7b3fbb2a7b4e37"
+    },
+    {
+      "chunk_id": "f78454e18ea8f3b1",
+      "output_file": "work/translated/f78454e18ea8f3b1.md",
+      "replacements": [
+        {
+          "source_token": "lock_folio_maybe_drop_mmap()",
+          "from": "lock_folio_mmap()",
+          "to": "lock_folio_maybe_drop_mmap()",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "77e000515a97ec3208b4624a93447f444adefab5ae7ba991f6e421e82ad221e1",
+      "after_sha256": "6d19a7dcb0a2a64ad2633321751c2a3f9db83d84107acbbc25a0330167f324c1"
+    },
+    {
+      "chunk_id": "043b07c1f276acc6",
+      "output_file": "work/translated/043b07c1f276acc6.md",
+      "replacements": [
+        {
+          "source_token": "wbc_attach-and_unlock_inode()",
+          "from": "wbc_attach_and_unlock_inode()",
+          "to": "wbc_attach-and_unlock_inode()",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "0baf51e2a55b7415d03ebf41d7f4b5cd66f07e7fbeabaeecf116ed2fc6be505d",
+      "after_sha256": "b8375757c7f0c071ca00c21f1f8985c096bec952e467df08ac5954087b496f3b"
+    },
+    {
+      "chunk_id": "5e276066a984e0e5",
+      "output_file": "work/translated/5e276066a984e0e5.md",
+      "replacements": [
+        {
+          "source_token": "swap_cluster_readhead()",
+          "from": "swap_cluster_readahead()",
+          "to": "swap_cluster_readhead()",
+          "occurrences": 2
+        }
+      ],
+      "before_sha256": "8d9f5f8fff7e773579961633bb0ddb20b75edb3367b0efb9c6e2c5ceff23d8d3",
+      "after_sha256": "5a14ba55fe4ac54374a5799ef4ad4c8293c668898ed2bdd98e8e5fdd2714fcc6"
+    },
+    {
+      "chunk_id": "aac2bebc92c94b28",
+      "output_file": "work/translated/aac2bebc92c94b28.md",
+      "replacements": [
+        {
+          "source_token": "power-of-2 chunks",
+          "from": "以 2 的 2 次幂大小的块",
+          "to": "以 2 的幂大小的块",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "4bcfd449f6f6e55e08d02c3ff26e37f9b951c0ec5bebe71b402222b5e2470c08",
+      "after_sha256": "b8052177edc50952de11aefb4e0cd6d14dc80f18f6673d7c204d10dfa18fde87"
+    },
+    {
+      "chunk_id": "1dcf035656c808f6",
+      "output_file": "work/translated/1dcf035656c808f6.md",
+      "replacements": [
+        {
+          "source_token": "wb_wakeup() as described in Listing 10-33",
+          "from": "最后，我们调用 wb_wakeup如清单中所述 10-33. 为了",
+          "to": "最后，我们调用 wb_wakeup()，如清单 10-33 所述。为了",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "40470e40efb066c28ce82723b673086dc3a726c29d330683c848b09dc73dd765",
+      "after_sha256": "bffc129a876cc5ca8db6cd0423c1432b21f536a7cfaed116004f2aceabccc80c"
+    },
+    {
+      "chunk_id": "bf288d291755e7a0",
+      "output_file": "work/translated/bf288d291755e7a0.md",
+      "replacements": [
+        {
+          "source_token": "We examine the parts of try_to_unmap() pertinent to adding swap entries in Listing 12-23 in Section 12.2.2.",
+          "from": "我们考察 try_to_unmap() 与在清单中添加交换空间条目相关 12-23 在 12.2.2.",
+          "to": "我们在第12.2.2节的清单12-23中，考察了try_to_unmap()中与添加交换项相关的部分。",
+          "occurrences": 1
+        }
+      ],
+      "before_sha256": "b26a683816435d6e0d17d3f6ed5cce69c23d0893f3db02457f567aa52ecd8dbb",
+      "after_sha256": "d8748fd64d3e15ad32ecd5bfaeadc4375029542cdfcdc1748d93f80d7bc5d2de"
+    }
+  ]
+}
