@@ -24,6 +24,14 @@ terms:
   guard page: 保护页
   first-fit: 首次适配
   page table locking: 页表加锁
+  process memory: 进程内存
+  overcommit: 超量提交
+  lazy TLB: 惰性 TLB
+  page table isolation: 页表隔离
+  zero page: 零页
+  red-black tree: 红黑树
+  interval tree: 区间树
+  resident set size: 常驻集大小
   folio: 页簇
   page table: 页表
   page table entry: 页表项
