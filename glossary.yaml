@@ -38,7 +38,12 @@ terms:
   direct mapping: 直接映射
   virtual memory area: 虚拟内存区域
   memory mapping: 内存映射
+  program break: 程序断点
+  Variable Length Arrays: 变长数组
   page fault: 缺页异常
+  hardware page fault: 硬件缺页异常
+  read faulting: 读取缺页
+  write faulting: 写入缺页
   reverse mapping: 反向映射
   page cache: 页缓存
   writeback: 回写
