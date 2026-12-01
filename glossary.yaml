@@ -14,6 +14,16 @@ terms:
   page: 页
   page frame: 页框
   page frame number: 页框号
+  page block: 页块
+  compound page: 复合页
+  head page: 头页
+  tail page: 尾页
+  memory hole: 内存空洞
+  anonymous page: 匿名页
+  page table page: 页表页
+  guard page: 保护页
+  first-fit: 首次适配
+  page table locking: 页表加锁
   folio: 页簇
   page table: 页表
   page table entry: 页表项
@@ -44,6 +54,12 @@ terms:
   reference count: 引用计数
   copy-on-write: 写时复制
   read-ahead: 预读
+  read-behind: 后向读取
+  demand paging: 按需分页
+  higher order page: 高阶页
+  higher order page starvation: 高阶页匮乏
+  Linux virtual file system: Linux 虚拟文件系统
+  kernel/userland split: 内核与用户态的划分
   memory barrier: 内存屏障
   translation lookaside buffer: 快表
   kernel source: 内核源码
