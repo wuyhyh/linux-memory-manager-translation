@@ -62,6 +62,14 @@ terms:
   freerun: 自由运行
   reclaim: 内存回收
   direct reclaim: 直接回收
+  indirect reclaim: 间接回收
+  reclaim throttling: 回收限速
+  folio batch: 页簇批次
+  working set: 工作集
+  refault: 重新缺页
+  active LRU: 活跃 LRU
+  inactive LRU: 非活跃 LRU
+  cache trim mode: 缓存修剪模式
   memory pressure: 内存压力
   swap: 交换空间
   swap memory: 交换内存
