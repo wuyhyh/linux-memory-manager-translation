@@ -2030,3 +2030,165 @@ PDF 物理页 640–809；译文 `../09-the-page-cache.md`。源单元按自然�
 | P0795-08 | `Listing 9-135` | 同号 `src` |
 | P0795-09 | `This function defers` | 同号 `src` |
 | P0795-10 | Listing 9-136, lines 2676–2683 | 同号 `src`；代码原文，下页续；原书 `tatic` 照录 |
+
+## PDF 物理页 796
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0796-01 | Listing 9-136, lines 2684–2720 | 同号 `src`；续上页代码，文字层折行照录 |
+| P0796-02 | `Listing 9-136` | 同号 `src` |
+| P0796-03 | `Again, we do not dwell` | 同号 `src` |
+| P0796-04 | `9.11 Folio Locking and Waiting` | 同号 `src` |
+| P0796-05a | `When performing certain operations` | 同号 `src`；跨页句上半 |
+
+## PDF 物理页 797
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0797-01b | `mutual exclusion lock` | 同号 `src`；跨页句下半 |
+| P0797-02 | Listing 9-137, lines 913–940 | 同号 `src`；代码原文 |
+| P0797-03 | `Listing 9-137` | 同号 `src` |
+| P0797-04 | `Note that the legacy lock_page()` | 同号 `src` |
+| P0797-05 | `As the comment suggests` | 同号 `src` |
+| P0797-06 | `The lock is held` | 同号 `src` |
+| P0797-07 | `The page cache separates` | 同号 `src`；原书括号未闭合，按语义译出 |
+
+## PDF 物理页 798
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0798-01 | `A folio can sit` | 同号 `src` |
+| P0798-02 | `It also means that the act` | 同号 `src` |
+| P0798-03 | `This also means that code which begins` | 同号 `src`；原书 `Section ??` 照录 |
+| P0798-04 | `This also explains why` | 同号 `src` |
+| P0798-05 | `We examine folio_trylock()` | 同号 `src` |
+| P0798-06 | Listing 9-138, lines 888–903 | 同号 `src`；代码原文，文字层折行照录 |
+| P0798-07 | `Listing 9-138` | 同号 `src` |
+| P0798-08 | `Which simply performs` | 同号 `src` |
+| P0798-09 | `Since a folio lock implies` | 同号 `src` |
+| P0798-10 | Listing 9-139, lines 963–964 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 799
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0799-01 | Listing 9-139, lines 965–979 | 同号 `src`；续上页代码 |
+| P0799-02 | `Listing 9-139` | 同号 `src` |
+| P0799-03 | `This differs from the unconditional` | 同号 `src`；原书 `Listing ??` 照录 |
+| P0799-04 | `Note that this is wrapped` | 同号 `src` |
+| P0799-05 | Listing 9-140, lines 1658–1666 | 同号 `src`；代码原文，文字层折行照录 |
+| P0799-06 | `Listing 9-140` | 同号 `src` |
+| P0799-07 | `This function defers` | 同号 `src` |
+| P0799-08 | `It also specifies EXCLUSIVE` | 同号 `src` |
+| P0799-09 | Listing 9-141, lines 1181–1185 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 800
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0800-01 | Listing 9-141, lines 1186–1194 | 同号 `src`；续上页代码 |
+| P0800-02 | `Listing 9-141` | 同号 `src` |
+| P0800-03 | `We examine __folio_lock_killable()` | 同号 `src`；原书 `Listing ??` 照录 |
+| P0800-04 | Listing 9-142, lines 1669–1673 | 同号 `src`；代码原文 |
+| P0800-05 | `Listing 9-142` | 同号 `src` |
+| P0800-06 | `Here the TASK_KILLABLE flag` | 同号 `src` |
+| P0800-07 | `The fact that we are implementing` | 同号 `src` |
+| P0800-08 | Listing 9-143, lines 1517–1534 | 同号 `src`；代码原文，文字层折行照录 |
+| P0800-09 | `Listing 9-143` | 同号 `src` |
+| P0800-10 | `This invokes folio_wake_bit()` | 同号 `src` |
+
+## PDF 物理页 801
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0801-01 | Listing 9-144, lines 1127–1171 | 同号 `src`；代码原文，下页续；文字层折行照录 |
+
+## PDF 物理页 802
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0802-01 | Listing 9-144, line 1172 | 同号 `src`；续上页代码 |
+| P0802-02 | `Listing 9-144` | 同号 `src` |
+| P0802-03 | `We won’t get into the gritty details` | 同号 `src` |
+| P0802-04 | `We also note here` | 同号 `src` |
+| P0802-05 | Listing 9-145, lines 1174–1179 | 同号 `src`；代码原文 |
+| P0802-06 | `Listing 9-145` | 同号 `src` |
+| P0802-07 | `This is utilised by folio_end_writeback()` | 同号 `src` |
+| P0802-08 | `As should be clear by now` | 同号 `src` |
+| P0802-09 | `We examine this in Listing 9-146` | 同号 `src` |
+| P0802-10 | Listing 9-146, lines 3019–3037 | 同号 `src`；代码原文；源提取把下页图注置于围栏内 |
+
+## PDF 物理页 803
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0803-01 | `Listing 9-146` | 同号 `src`；辅助提取误置代码围栏 |
+| P0803-02 | `This simply loops` | 同号 `src`；原书括号未闭合及 `Listing ??` 照录待复核 |
+| P0803-03 | Listing 9-147, lines 1445–1448 | 同号 `src`；代码原文 |
+| P0803-04 | `Listing 9-147` | 同号 `src` |
+| P0803-05 | `The folio_put_wait_locked() function` | 同号 `src` |
+| P0803-06 | Listing 9-148, lines 1457–1473 | 同号 `src`；代码原文 |
+| P0803-07 | `Listing 9-148` | 同号 `src` |
+| P0803-08 | `This, as with other wait functionality` | 同号 `src`；原书 `Listing ??` 照录 |
+| P0803-09 | `Sometimes we want to wait` | 同号 `src` |
+| P0803-10 | Listing 9-149, lines 1015–1018 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 804
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0804-01 | Listing 9-149, lines 1019–1026 | 同号 `src`；续上页代码 |
+| P0804-02 | `Listing 9-149` | 同号 `src` |
+| P0804-03 | `Equally folio_wait_locked_killable()` | 同号 `src` |
+| P0804-04 | `Finally, let’s examine` | 同号 `src` |
+| P0804-05 | Listing 9-150, lines 1216–1261 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 805
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0805-01 | Listing 9-150, lines 1262–1279 | 同号 `src`；续上页代码 |
+| P0805-02 | `Listing 9-150` | 同号 `src` |
+| P0805-03 | `We won’t examine this function` | 同号 `src` |
+| P0805-04 | `The function which is invoked` | 同号 `src`；原书将 wait queue 误作 write queue，按上下文谨慎译出 |
+| P0805-05 | Listing 9-151, lines 1042–1059 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 806
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0806-01 | Listing 9-151, lines 1060–1125 | 同号 `src`；续上页代码，文字层折行照录 |
+| P0806-02 | `Listing 9-151` | 同号 `src` |
+| P0806-03 | `Returning to Listing 9-150` | 同号 `src` |
+| P0806-04 | `This is used to limit` | 同号 `src` |
+| P0806-05 | `Before we enter into the wait loop` | 同号 `src` |
+| P0806-06 | `Next, if the DROP mode` | 同号 `src` |
+| P0806-07 | `We examine the core waiting loop` | 同号 `src` |
+| P0806-08 | Listing 9-152, lines 1281–1288 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 807
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0807-01 | Listing 9-152, lines 1289–1321 | 同号 `src`；续上页代码 |
+| P0807-02 | `Listing 9-152` | 同号 `src` |
+| P0807-03 | `We start by setting` | 同号 `src` |
+| P0807-04 | `We then loop` | 同号 `src`；原书 work queue 按等待队列上下文译出，待复核 |
+| P0807-05 | `At this stage` | 同号 `src` |
+| P0807-06 | `Otherwise we check` | 同号 `src` |
+| P0807-07 | `Finally, if we have the lock` | 同号 `src` |
+
+## PDF 物理页 808
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0808-01 | Listing 9-153, lines 1216–1354 | 同号 `src`；代码原文；原书行号 1216–1222 与上文主循环行号顺序不一致，照录 |
+| P0808-02 | `Listing 9-153` | 同号 `src` |
+| P0808-03 | `We wrap up the wait queue operation` | 同号 `src` |
+| P0808-04 | `At this point the waiting is complete` | 同号 `src` |
+
+## PDF 物理页 809
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0809-00 | 仅运行页眉，无正文 | 同号 `src`；PDF 原页核对 |

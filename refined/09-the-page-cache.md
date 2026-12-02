@@ -7780,4 +7780,723 @@ which
 2681
 2682          BUG_ON(!buffer_locked(bh));
 2683          BUG_ON(!buffer_mapped(bh));
+
+<!-- page: 796 -->
+
+<!-- src: P0796-01; Listing 9-136 continued; exact source code -->
+2684          BUG_ON(!bh->b_end_io);
+2685          BUG_ON(buffer_delay(bh));
+2686          BUG_ON(buffer_unwritten(bh));
+2687
+2688           /*
+2689           * Only clear out a write error when rewriting
+2690            */
+2691          if (test_set_buffer_req(bh) && (op == REQ_OP_WRITE))
+2692                  clear_buffer_write_io_error(bh);
+2693
+2694          if (buffer_meta(bh))
+2695                  opf |= REQ_META;
+2696          if (buffer_prio(bh))
+2697                  opf |= REQ_PRIO;
+2698
+2699          bio = bio_alloc(bh->b_bdev, 1, opf, GFP_NOIO);
+...
+2703          bio->bi_iter.bi_sector = bh->b_blocknr * (bh->b_size >> 9);
+2704
+2705          bio_add_page(bio, bh->b_page, bh->b_size, bh_offset(bh));
+2706          BUG_ON(bio->bi_iter.bi_size != bh->b_size);
+2707
+2708          bio->bi_end_io = end_bio_bh_io_sync;
+2709          bio->bi_private = bh;
+2710
+2711          /* Take care of bh's that straddle the end of the device */
+2712          guard_bio_eod(bio);
+2713
+2714          if (wbc) {
+2715                  wbc_init_bio(wbc, bio);
+...
+2716           }
+2717
+2718          submit_bio(bio);
+2719          return 0;
+2720 }
 ```
+
+<!-- src: P0796-02 -->
+清单 9-136：`fs/buffer.c`：`submit_bh_wbc()`
+
+<!-- src: P0796-03 -->
+同样，我们不在此过多讨论这个函数，列出它只是为了提供参考；需要注意的是，它将缓冲区操作转换为块 I/O 操作，并使用 `submit_bio()` 将其异步提交给块子系统。
+
+<!-- src: P0796-04 -->
+## 9.11 页簇加锁与等待
+
+<!-- src: P0796-05a -->
+执行某些操作时，我们需要表明，在操作完成之前不应访问页簇；这起到类似于
+
+<!-- page: 797 -->
+
+<!-- src: P0797-01b -->
+互斥锁的作用。这通过页簇标志 `PG_locked` 实现；如果无条件需要获取锁，则使用 `folio_lock()`，我们在清单 9-137 中考察它。
+
+<!-- src: P0797-02; Listing 9-137 exact source code -->
+```text
+913  /**
+914   * folio_lock() - Lock this folio.
+915   * @folio: The folio to lock.
+916   *
+917   * The folio lock protects against many things, probably more than it
+918   * should.  It is primarily held while a folio is being brought uptodate,
+919   * either from its backing file or from swap.  It is also held while a
+920   * folio is being truncated from its address_space, so holding the lock
+921   * is sufficient to keep folio->mapping stable.
+922   *
+923   * The folio lock is also held while write() is modifying the page to
+924   * provide POSIX atomicity guarantees (as long as the write does not
+925   * cross a page boundary).  Other modifications to the data in the folio
+926   * do not hold the folio lock and can race with writes, eg DMA and stores
+927   * to mapped pages.
+928   *
+929   * Context: May sleep.  If you need to acquire the locks of two or
+930   * more folios, they must be in order of ascending index, if they are
+931   * in the same address_space.  If they are in different address_spaces,
+932   * acquire the lock of the folio which belongs to the address_space which
+933   * has the lowest address in memory first.
+934   */
+935  static inline void folio_lock(struct folio *folio)
+936  {
+937          might_sleep();
+938          if (!folio_trylock(folio))
+939                  __folio_lock(folio);
+940  }
+```
+
+<!-- src: P0797-03 -->
+清单 9-137：`include/linux/pagemap.h`：`folio_lock()`
+
+<!-- src: P0797-04 -->
+请注意，旧版 `lock_page()` 函数对 `struct page` 类型执行等价操作。
+
+<!-- src: P0797-05 -->
+正如注释所表明的，页簇锁有多种用途，其中最主要的是在使页簇成为最新状态的过程中持有该锁。此外，正在通过缺页机制调入的页簇会被加锁，正在被截断或正在经历 `write()` 操作的页簇也是如此。
+
+<!-- src: P0797-06 -->
+在这些情况下持有锁，是为了让内核在要求页簇具有有效状态时，不会尝试访问尚无有效状态的页簇；此外，通过获取锁，内核也获得了一种使页簇“稳定”下来的方式，尤其是在截断方面。
+
+<!-- src: P0797-07 -->
+页缓存将页簇已分配并放入页缓存的状态，与从磁盘读回该页簇的数据后的状态区分开来（到后一个时点，页簇才称为“最新”，由页簇标志 `PG_uptodate` 表示）。
+
+<!-- page: 798 -->
+
+<!-- src: P0798-01 -->
+页簇可能在这种状态下等待异步 I/O 操作相当长的一段时间。因此，例如缺页处理机制实现了 `maybe_unlock_mmap_for_io()`，以便在等待该操作完成时释放竞争激烈的 `struct mm_struct->mmap_lock`。
+
+<!-- src: P0798-02 -->
+这也意味着，等待这把锁比等待普通互斥锁复杂得多：例如通过 `folio_lock()` 获取锁，就意味着该线程应当等待所有必须完成的 I/O，之后锁才可以被释放。
+
+<!-- src: P0798-03 -->
+这还意味着，启动异步 I/O 以读入数据的代码会隐式等待该 I/O。例如，缺页处理机制执行同步预读后（见第 ?? 节），会调用 `lock_folio_maybe_drop_mmap()` 来锁定页簇（如果缺页状态允许），从而隐式等待 I/O 完成。
+
+<!-- src: P0798-04 -->
+这也解释了为什么如此多的内核代码首先乐观地尝试 `folio_trylock()`，再真正进入加锁过程：这样做意味着完全无需等待 I/O。正如清单 9-137 所示，就连 `folio_lock()` 也会先尝试这一操作。
+
+<!-- src: P0798-05 -->
+我们在清单 9-138 中考察 `folio_trylock()`。
+
+<!-- src: P0798-06; Listing 9-138 exact source code -->
+```text
+888  /**
+889   * folio_trylock() - Attempt to lock a folio.
+890   * @folio: The folio to attempt to lock.
+891   *
+892   * Sometimes it is undesirable to wait for a folio to be unlocked (eg
+893   * when the locks are being taken in the wrong order, or if making
+894   * progress through a batch of folios is more important than processing
+895   * them in order).  Usually folio_lock() is the correct function to call.
+896   *
+897   * Context: Any context.
+898   * Return: Whether the lock was successfully acquired.
+899   */
+900  static inline bool folio_trylock(struct folio *folio)
+901  {
+902          return likely(!test_and_set_bit_lock(PG_locked, folio_flags(folio, 0))
+);
+903  }
+```
+
+<!-- src: P0798-07 -->
+清单 9-138：`include/linux/pagemap.h`：`folio_trylock()`
+
+<!-- src: P0798-08 -->
+它只是执行一个按位操作：检查 `PG_locked` 是否已设置；若未设置，则将其设置。请注意，旧版 `trylock_page()` 包装了这个函数。
+
+<!-- src: P0798-09 -->
+由于页簇锁意味着线程可能在等待 I/O 时睡眠，我们也实现了允许致命信号中断这一过程的能力（默认情况下不可中断）。该能力通过 `folio_lock_killable()` 提供，我们在清单 9-139 中考察它。
+
+<!-- src: P0798-10; Listing 9-139 begins; exact source code -->
+```text
+963  /**
+964   * folio_lock_killable() - Lock this folio, interruptible by a fatal signal.
+
+<!-- page: 799 -->
+
+<!-- src: P0799-01; Listing 9-139 continued; exact source code -->
+965   * @folio: The folio to lock.
+966   *
+967   * Attempts to lock the folio, like folio_lock(), except that the sleep
+968   * to acquire the lock is interruptible by a fatal signal.
+969   *
+970   * Context: May sleep; see folio_lock().
+971   * Return: 0 if the lock was acquired; -EINTR if a fatal signal was received.
+972   */
+973  static inline int folio_lock_killable(struct folio *folio)
+974  {
+975          might_sleep();
+976          if (!folio_trylock(folio))
+977                  return __folio_lock_killable(folio);
+978          return 0;
+979  }
+```
+
+<!-- src: P0799-02 -->
+清单 9-139：`include/linux/pagemap.h`：`folio_lock_killable()`
+
+<!-- src: P0799-03 -->
+它与无条件加锁的 `folio_lock()` 不同，因为它会返回错误码，以说明操作是否成功。此外，它调用 `__folio_lock_killable()`（见清单 ??），而不是 `__folio_lock()`（清单 9-140 所示）；前者指定该操作可以被致命信号中断。
+
+<!-- src: P0799-04 -->
+请注意，旧版 `lock_page_killable()` 函数包装了这一操作。
+
+<!-- src: P0799-05; Listing 9-140 exact source code -->
+```text
+1658 /**
+1659   * __folio_lock - Get a lock on the folio, assuming we need to sleep to get it
+.
+1660   * @folio: The folio to lock
+1661   */
+1662 void __folio_lock(struct folio *folio)
+1663 {
+1664          folio_wait_bit_common(folio, PG_locked, TASK_UNINTERRUPTIBLE,
+1665                                  EXCLUSIVE);
+1666 }
+```
+
+<!-- src: P0799-06 -->
+清单 9-140：`mm/filemap.c`：`__folio_lock()`
+
+<!-- src: P0799-07 -->
+这个函数把使进程睡眠的主要工作交给 `folio_wait_bit_common()`；下文清单 9-150 将考察该函数。这里指定 `TASK_UNINTERRUPTIBLE`，表示线程在这一操作期间不得被中断。
+
+<!-- src: P0799-08 -->
+这里还指定了 `EXCLUSIVE`，表示等待中的线程被唤醒时应设置该标志。它是 `enum behavior` 的一个枚举值，我们在清单 9-141 中考察该枚举。
+
+<!-- src: P0799-09; Listing 9-141 begins; exact source code -->
+```text
+1181 /*
+1182   * A choice of three behaviors for folio_wait_bit_common():
+1183   */
+1184 enum behavior {
+1185          EXCLUSIVE,      /* Hold ref to page and take the bit when woken, like
+
+<!-- page: 800 -->
+
+<!-- src: P0800-01; Listing 9-141 continued; exact source code -->
+1186                           * __folio_lock() waiting on then setting PG_locked.
+1187                              */
+1188          SHARED,         /* Hold ref to page and check the bit when woken, like
+1189                           * folio_wait_writeback() waiting on PG_writeback.
+1190                              */
+1191          DROP,           /* Drop ref to page before wait, no check when woken,
+1192                           * like folio_put_wait_locked() on PG_locked.
+1193                              */
+1194 };
+```
+
+<!-- src: P0800-02 -->
+清单 9-141：`mm/filemap.c`：`enum behavior`
+
+<!-- src: P0800-03 -->
+我们在清单 ?? 中考察 `__folio_lock_killable()`。
+
+<!-- src: P0800-04; Listing 9-142 exact source code -->
+```text
+1669 int __folio_lock_killable(struct folio *folio)
+1670 {
+1671          return folio_wait_bit_common(folio, PG_locked, TASK_KILLABLE,
+1672                                          EXCLUSIVE);
+1673 }
+```
+
+<!-- src: P0800-05 -->
+清单 9-142：`mm/filemap.c`：`__folio_lock_killable()`
+
+<!-- src: P0800-06 -->
+这里使用 `TASK_KILLABLE` 标志，表示线程可以在操作期间被杀死。
+
+<!-- src: P0800-07 -->
+由于我们实现的是谨慎处理等待的代码，其中可能有正在睡眠的线程等待标志变化，因此还必须在 `folio_unlock()` 中谨慎处理解锁；我们在清单 9-143 中考察它（略去分散注意力的错误检查）。
+
+<!-- src: P0800-08; Listing 9-143 exact source code -->
+```text
+1517 /**
+1518   * folio_unlock - Unlock a locked folio.
+1519   * @folio: The folio.
+1520   *
+1521   * Unlocks the folio and wakes up any thread sleeping on the page lock.
+1522   *
+1523   * Context: May be called from interrupt or process context.  May not be
+1524   * called from NMI context.
+1525   */
+1526 void folio_unlock(struct folio *folio)
+1527 {
+...
+1532          if (clear_bit_unlock_is_negative_byte(PG_locked, folio_flags(folio, 0)
+))
+1533                  folio_wake_bit(folio, PG_locked);
+1534 }
+```
+
+<!-- src: P0800-09 -->
+清单 9-143：`mm/filemap.c`：`folio_unlock()`
+
+<!-- src: P0800-10 -->
+这里调用 `folio_wake_bit()`，唤醒所有等待锁被清除的线程。我们在清单 9-144 中考察这个函数。
+
+<!-- page: 801 -->
+
+<!-- src: P0801-01; Listing 9-144 begins; exact source code -->
+```text
+1127 static void folio_wake_bit(struct folio *folio, int bit_nr)
+1128 {
+1129          wait_queue_head_t *q = folio_waitqueue(folio);
+1130          struct wait_page_key key;
+1131          unsigned long flags;
+1132          wait_queue_entry_t bookmark;
+1133
+1134          key.folio = folio;
+1135          key.bit_nr = bit_nr;
+1136          key.page_match = 0;
+1137
+1138          bookmark.flags = 0;
+1139          bookmark.private = NULL;
+1140          bookmark.func = NULL;
+1141          INIT_LIST_HEAD(&bookmark.entry);
+1142
+1143          spin_lock_irqsave(&q->lock, flags);
+1144          __wake_up_locked_key_bookmark(q, TASK_NORMAL, &key, &bookmark);
+1145
+1146          while (bookmark.flags & WQ_FLAG_BOOKMARK) {
+1147                    /*
+1148                   * Take a breather from holding the lock,
+1149                   * allow pages that finish wake up asynchronously
+1150                   * to acquire the lock and remove themselves
+1151                   * from wait queue
+1152                     */
+1153                  spin_unlock_irqrestore(&q->lock, flags);
+1154                  cpu_relax();
+1155                  spin_lock_irqsave(&q->lock, flags);
+1156                  __wake_up_locked_key_bookmark(q, TASK_NORMAL, &key, &bookmark)
+;
+1157           }
+1158
+1159           /*
+1160           * It's possible to miss clearing waiters here, when we woke our page
+1161           * waiters, but the hashed waitqueue has waiters for other pages on it
+.
+1162           * That's okay, it's a rare case. The next waker will clear it.
+1163            *
+1164           * Note that, depending on the page pool (buddy, hugetlb, ZONE_DEVICE,
+1165           * other), the flag may be cleared in the course of freeing the page;
+1166           * but that is not required for correctness.
+1167            */
+1168          if (!waitqueue_active(q) || !key.page_match)
+1169                  folio_clear_waiters(folio);
+1170
+1171          spin_unlock_irqrestore(&q->lock, flags);
+
+<!-- page: 802 -->
+
+<!-- src: P0802-01; Listing 9-144 continued; exact source code -->
+1172 }
+```
+
+<!-- src: P0802-02 -->
+清单 9-144：`mm/filemap.c`：`folio_wake_bit()`
+
+<!-- src: P0802-03 -->
+我们不深入探究这个函数的所有细节，但要注意几点：底层机制为页簇维护等待队列，使我们能够把等待页簇标志变化的线程加入队列。可通过 `folio_waitqueue()` 访问该等待队列。等待队列是内核让线程在睡眠期间等待特定事件发生的一种机制。
+
+<!-- src: P0802-04 -->
+我们还注意到，有等待者的页簇会设置 `PG_waiters` 标志。在 `folio_wake()` 中，这一点表现得更明确：只有该标志已设置，它才调用 `folio_wake_bit()`，如清单 9-145 所示。
+
+<!-- src: P0802-05; Listing 9-145 exact source code -->
+```text
+1174 static void folio_wake(struct folio *folio, int bit)
+1175 {
+1176          if (!folio_test_waiters(folio))
+1177                  return;
+1178          folio_wake_bit(folio, bit);
+1179 }
+```
+
+<!-- src: P0802-06 -->
+清单 9-145：`mm/filemap.c`：`folio_wake()`
+
+<!-- src: P0802-07 -->
+`folio_end_writeback()` 会使用它来唤醒等待 `PG_writeback` 标志的线程，因为在这一时点回写已经完成。
+
+<!-- src: P0802-08 -->
+现在应该很清楚了：除 `PG_locked` 外，也可以等待其他页簇标志。`folio_wait_writeback()` 确实会这样做，以便在有此要求的文件系统和块设备上等待页簇回写完成（有关其用法的细节，见回写章节）。
+
+<!-- src: P0802-09 -->
+我们在清单 9-146 中考察这一函数（略去不在本书讨论范围内的跟踪钩子）。
+
+<!-- src: P0802-10; Listing 9-146 exact source code -->
+```text
+3019 /**
+3020   * folio_wait_writeback - Wait for a folio to finish writeback.
+3021   * @folio: The folio to wait for.
+3022   *
+3023   * If the folio is currently being written back to storage, wait for the
+3024   * I/O to complete.
+3025   *
+3026   * Context: Sleeps.  Must be called in process context and with
+3027   * no spinlocks held.  Caller should hold a reference on the folio.
+3028   * If the folio is not locked, writeback may start again after writeback
+3029   * has finished.
+3030   */
+3031 void folio_wait_writeback(struct folio *folio)
+3032 {
+3033          while (folio_test_writeback(folio)) {
+...
+3035                  folio_wait_bit(folio, PG_writeback);
+3036           }
+3037 }
+
+<!-- page: 803 -->
+
+```
+
+<!-- src: P0803-01 -->
+清单 9-146：`mm/page-writeback.c`：`folio_wait_writeback()`
+
+<!-- src: P0803-02 -->
+它只是循环检查 `PG_writeback` 标志是否已设置，并通过 `folio_wait_bit()` 等待。这个函数只是 `folio_wait_bit_common()`（见清单 ??）的包装：它指定 `TASK_UNINTERRUPTIBLE`，但把行为设为 `SHARED`，表示我们要等待该位被清除，而不是在此时设置该位（这与上文清单 9-137 中 `folio_lock()` 所用的 `EXCLUSIVE` 不同）。我们在清单 9-147 中考察它。
+
+<!-- src: P0803-03; Listing 9-147 exact source code -->
+```text
+1445 void folio_wait_bit(struct folio *folio, int bit_nr)
+1446 {
+1447          folio_wait_bit_common(folio, bit_nr, TASK_UNINTERRUPTIBLE, SHARED);
+1448 }
+```
+
+<!-- src: P0803-04 -->
+清单 9-147：`mm/filemap.c`：`folio_wait_bit()`
+
+<!-- src: P0803-05 -->
+`do_read_cache_folio()` 所引用的 `folio_put_wait_locked()` 函数使用 `DROP` 行为：先放弃一个引用，再等待解锁，如清单 9-148 所示。
+
+<!-- src: P0803-06; Listing 9-148 exact source code -->
+```text
+1457 /**
+1458   * folio_put_wait_locked - Drop a reference and wait for it to be unlocked
+1459   * @folio: The folio to wait for.
+1460   * @state: The sleep state (TASK_KILLABLE, TASK_UNINTERRUPTIBLE, etc).
+1461   *
+1462   * The caller should hold a reference on @folio.  They expect the page to
+1463   * become unlocked relatively soon, but do not wish to hold up migration
+1464   * (for example) by holding the reference while waiting for the folio to
+1465   * come unlocked.  After this function returns, the caller should not
+1466   * dereference @folio.
+1467   *
+1468   * Return: 0 if the folio was unlocked or -EINTR if interrupted by a signal.
+1469   */
+1470 int folio_put_wait_locked(struct folio *folio, int state)
+1471 {
+1472          return folio_wait_bit_common(folio, PG_locked, state, DROP);
+1473 }
+```
+
+<!-- src: P0803-07 -->
+清单 9-148：`mm/filemap.c`：`folio_put_wait_locked()`
+
+<!-- src: P0803-08 -->
+同其他等待功能一样，它也把操作交给 `folio_wait_bit_common()`；我们稍后将在清单 ?? 中考察该函数。
+
+<!-- src: P0803-09 -->
+有时我们希望等待 `PG_locked`，却不获取这把锁。为此，`folio_wait_locked()` 通过 `folio_wait_bit()`（见上文清单 9-147）使用 `SHARED` 语义，如清单 9-149 所示。
+
+<!-- src: P0803-10; Listing 9-149 begins; exact source code -->
+```text
+1015 /*
+1016   * Wait for a folio to be unlocked.
+1017   *
+1018   * This must be called with the caller "holding" the folio,
+
+<!-- page: 804 -->
+
+<!-- src: P0804-01; Listing 9-149 continued; exact source code -->
+1019   * ie with increased folio reference count so that the folio won't
+1020   * go away during the wait.
+1021   */
+1022 static inline void folio_wait_locked(struct folio *folio)
+1023 {
+1024          if (folio_test_locked(folio))
+1025                  folio_wait_bit(folio, PG_locked);
+1026 }
+```
+
+<!-- src: P0804-02 -->
+清单 9-149：`include/linux/pagemap.h`：`folio_wait_locked()`
+
+<!-- src: P0804-03 -->
+同样，`folio_wait_locked_killable()` 做的是同一件事，只是允许致命信号中断线程。
+
+<!-- src: P0804-04 -->
+最后，我们从清单 9-150 开始考察 `folio_wait_bit_common()`（略去不在讨论范围内的 PSI 和延迟记账的内存颠簸逻辑）。
+
+<!-- src: P0804-05; Listing 9-150 begins; exact source code -->
+```text
+1216 static inline int folio_wait_bit_common(struct folio *folio, int bit_nr,
+1217                  int state, enum behavior behavior)
+1218 {
+1219          wait_queue_head_t *q = folio_waitqueue(folio);
+1220          int unfairness = sysctl_page_lock_unfairness;
+1221          struct wait_page_queue wait_page;
+1222          wait_queue_entry_t *wait = &wait_page.wait;
+...
+1237          init_wait(wait);
+1238          wait->func = wake_page_function;
+1239          wait_page.folio = folio;
+1240          wait_page.bit_nr = bit_nr;
+1241
+1242 repeat:
+1243          wait->flags = 0;
+1244          if (behavior == EXCLUSIVE) {
+1245                  wait->flags = WQ_FLAG_EXCLUSIVE;
+1246                  if (--unfairness < 0)
+1247                          wait->flags |= WQ_FLAG_CUSTOM;
+1248           }
+1249
+1250           /*
+1251           * Do one last check whether we can get the
+1252           * page bit synchronously.
+1253            *
+1254           * Do the folio_set_waiters() marking before that
+1255           * to let any waker we _just_ missed know they
+1256           * need to wake us up (otherwise they'll never
+1257           * even go to the slow case that looks at the
+1258           * page queue), and add ourselves to the wait
+1259           * queue if we need to sleep.
+1260            *
+1261           * This part needs to be done under the queue
+
+<!-- page: 805 -->
+
+<!-- src: P0805-01; Listing 9-150 continued; exact source code -->
+1262           * lock to avoid races.
+1263            */
+1264          spin_lock_irq(&q->lock);
+1265          folio_set_waiters(folio);
+1266          if (!folio_trylock_flag(folio, bit_nr, wait))
+1267                  __add_wait_queue_entry_tail(q, wait);
+1268          spin_unlock_irq(&q->lock);
+1269
+1270           /*
+1271           * From now on, all the logic will be based on
+1272           * the WQ_FLAG_WOKEN and WQ_FLAG_DONE flag, to
+1273           * see whether the page bit testing has already
+1274           * been done by the wake function.
+1275            *
+1276           * We can drop our reference to the folio.
+1277            */
+1278          if (behavior == DROP)
+1279                  folio_put(folio);
+```
+
+<!-- src: P0805-02 -->
+清单 9-150：`mm/filemap.c`：`folio_wait_bit_common()` 的前置部分
+
+<!-- src: P0805-03 -->
+我们不会细究此函数的每一个微小细节，但会考察其中的关键部分。这里的大量功能来自内核的等待队列实现；它依靠等待队列，把等待页簇标志位被清除的线程加入队列。
+
+<!-- src: P0805-04 -->
+某一位改变时调用的函数是 `wake_page_function()`。为了避免陷入等待队列实现细节，我们不考察该函数；不过，我们会在清单 9-151 中重现其注释，说明这里建立的各个等待队列标志如何使用。
+
+<!-- src: P0805-05; Listing 9-151 begins; exact source code -->
+```text
+1042 /*
+1043   * The page wait code treats the "wait->flags" somewhat unusually, because
+1044   * we have multiple different kinds of waits, not just the usual "exclusive"
+1045   * one.
+1046   *
+1047   * We have:
+1048   *
+1049   *  (a) no special bits set:
+1050   *
+1051   *      We're just waiting for the bit to be released, and when a waker
+1052   *      calls the wakeup function, we set WQ_FLAG_WOKEN and wake it up,
+1053   *      and remove it from the wait queue.
+1054   *
+1055   *      Simple and straightforward.
+1056   *
+1057   *  (b) WQ_FLAG_EXCLUSIVE:
+1058   *
+1059   *      The waiter is waiting to get the lock, and only one waiter should
+
+<!-- page: 806 -->
+
+<!-- src: P0806-01; Listing 9-151 continued; exact source code -->
+1060   *      be woken up to avoid any thundering herd behavior. We'll set the
+1061   *      WQ_FLAG_WOKEN bit, wake it up, and remove it from the wait queue.
+1062   *
+1063   *      This is the traditional exclusive wait.
+1064   *
+1065   *  (c) WQ_FLAG_EXCLUSIVE | WQ_FLAG_CUSTOM:
+1066   *
+1067   *      The waiter is waiting to get the bit, and additionally wants the
+1068   *      lock to be transferred to it for fair lock behavior. If the lock
+1069   *      cannot be taken, we stop walking the wait queue without waking
+1070   *      the waiter.
+1071   *
+1072   *      This is the "fair lock handoff" case, and in addition to setting
+1073   *      WQ_FLAG_WOKEN, we set WQ_FLAG_DONE to let the waiter easily see
+1074   *      that it now has the lock.
+1075   */
+1076 static int wake_page_function(wait_queue_entry_t *wait, unsigned mode, int
+sync, void *arg)
+1077 {
+...
+1125 }
+```
+
+<!-- src: P0806-02 -->
+清单 9-151：`mm/filemap.c`：`wake_page_function()`
+
+<!-- src: P0806-03 -->
+回到清单 9-150，我们看到其中引用了全局变量 `sysctl_page_lock_unfairness`，它对应可调参数 `vm.page_lock_unfairness`。
+
+<!-- src: P0806-04 -->
+这个参数限制了在 `EXCLUSIVE` 模式下我们可以容忍锁从眼前被其他线程抢走多少次；在这种模式下，我们打算在另一个线程一释放锁时就获取它。既然我们不得不等待，这种情况就已经发生过一次，因此一开始便递减该值。如果超过这一限度，最终会设置 `WQ_FLAG_CUSTOM`，表示此时无论如何都应把锁交给我们，由 `wake_page_function()` 处理。
+
+<!-- src: P0806-05 -->
+在进入等待循环前，我们还会最后尝试一次获取所需的标志位，同时设置 `PG_waiters`，表明有线程正在等待某个标志位。如果无法获取该标志位，就把当前线程加入等待队列。
+
+<!-- src: P0806-06 -->
+接着，如果指定了 `DROP` 模式，我们便按照该模式的语义放弃一个页簇引用。
+
+<!-- src: P0806-07 -->
+下面在清单 9-152 中考察核心等待循环。
+
+<!-- src: P0806-08; Listing 9-152 begins; exact source code -->
+```text
+1281           /*
+1282           * Note that until the "finish_wait()", or until
+1283           * we see the WQ_FLAG_WOKEN flag, we need to
+1284           * be very careful with the 'wait->flags', because
+1285           * we may race with a waker that sets them.
+1286            */
+1287          for (;;) {
+1288                  unsigned int flags;
+
+<!-- page: 807 -->
+
+<!-- src: P0807-01; Listing 9-152 continued; exact source code -->
+1289
+1290                  set_current_state(state);
+1291
+1292                  /* Loop until we've been woken or interrupted */
+1293                  flags = smp_load_acquire(&wait->flags);
+1294                  if (!(flags & WQ_FLAG_WOKEN)) {
+1295                          if (signal_pending_state(state, current))
+1296                                  break;
+1297
+1298                          io_schedule();
+1299                          continue;
+1300                    }
+1301
+1302                  /* If we were non-exclusive, we're done */
+1303                  if (behavior != EXCLUSIVE)
+1304                          break;
+1305
+1306                  /* If the waker got the lock for us, we're done */
+1307                  if (flags & WQ_FLAG_DONE)
+1308                          break;
+1309
+1310                    /*
+1311                   * Otherwise, if we're getting the lock, we need to
+1312                   * try to get it ourselves.
+1313                     *
+1314                   * And if that fails, we'll have to retry this all.
+1315                     */
+1316                  if (unlikely(test_and_set_bit(bit_nr, folio_flags(folio, 0))))
+1317                          goto repeat;
+1318
+1319                  wait->flags |= WQ_FLAG_DONE;
+1320                  break;
+1321           }
+```
+
+<!-- src: P0807-02 -->
+清单 9-152：`mm/filemap.c`：`folio_wait_bit_common()` 的主循环
+
+<!-- src: P0807-03 -->
+首先通过 `set_current_state()` 设置 `state` 参数指定的调度状态，也就是任务应处于不可中断状态，还是可被致命信号中断的状态。
+
+<!-- src: P0807-04 -->
+接着进入循环，等待等待队列被唤醒；期间通过 `io_schedule()` 重新调度，从而使当前进程睡眠。
+
+<!-- src: P0807-05 -->
+在这一阶段，如果模式并非独占，我们就已完成等待，可以退出循环。同样，在 `EXCLUSIVE` 模式下，如果等待队列标志 `WQ_FLAG_DONE` 已设置，我们就已持有锁，也可以退出。
+
+<!-- src: P0807-06 -->
+否则，检查锁是否已经从眼前被其他线程抢走；若是，就返回 `repeat` 标签，重新执行不公平次数检查。
+
+<!-- src: P0807-07 -->
+最后，如果已经持有锁，就将其标记出来并退出循环。接下来，清单 9-153 完成余下操作。
+
+<!-- page: 808 -->
+
+<!-- src: P0808-01; Listing 9-153 exact source code -->
+```text
+1216           /*
+1217           * If a signal happened, this 'finish_wait()' may remove the last
+1218           * waiter from the wait-queues, but the folio waiters bit will remain
+1219           * set. That's ok. The next wakeup will take care of it, and trying
+1220           * to do it here would be difficult and prone to races.
+1221            */
+1222          finish_wait(q, wait);
+...
+1337           /*
+1338           * NOTE! The wait->flags weren't stable until we've done the
+1339           * 'finish_wait()', and we could have exited the loop above due
+1340           * to a signal, and had a wakeup event happen after the signal
+1341           * test but before the 'finish_wait()'.
+1342            *
+1343           * So only after the finish_wait() can we reliably determine
+1344           * if we got woken up or not, so we can now figure out the final
+1345           * return value based on that state without races.
+1346            *
+1347           * Also note that WQ_FLAG_WOKEN is sufficient for a non-exclusive
+1348           * waiter, but an exclusive one requires WQ_FLAG_DONE.
+1349            */
+1350          if (behavior == EXCLUSIVE)
+1351                  return wait->flags & WQ_FLAG_DONE ? 0 : -EINTR;
+1352
+1353          return wait->flags & WQ_FLAG_WOKEN ? 0 : -EINTR;
+1354 }
+```
+
+<!-- src: P0808-02 -->
+清单 9-153：`mm/filemap.c`：`folio_wait_bit_common()` 的结尾部分
+
+<!-- src: P0808-03 -->
+我们通过 `finish_wait()` 结束等待队列操作，然后谨慎检查是否曾被信号中断；如果是，就返回 `EINTR` 错误。
+
+<!-- src: P0808-04 -->
+至此，等待已经完成，所需的行为也已经实现。
+
+<!-- page: 809 -->
+
+<!-- src: P0809-00; PDF blank except running header -->

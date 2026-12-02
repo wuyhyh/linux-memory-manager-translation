@@ -50,7 +50,16 @@ terms:
   superblock: 超级块
   writeback: 回写
   dirty page: 脏页
+  clean page: 干净页
+  dirty tracking: 脏数据跟踪
+  backing device: 后备设备
+  backing device information: 后备设备信息
+  dirty inode: 脏 inode
   dirty throttling: 脏页写入限速
+  dirtyable memory: 可标脏内存
+  dirty rate limit: 标脏速率上限
+  dirty position control ratio: 脏页位置控制比率
+  freerun: 自由运行
   reclaim: 内存回收
   direct reclaim: 直接回收
   memory pressure: 内存压力
