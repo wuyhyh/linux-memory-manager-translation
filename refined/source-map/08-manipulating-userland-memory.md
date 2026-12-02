@@ -944,3 +944,106 @@ PDF 物理页 552–639；译文位置均由同号 `src` 注释定位。PDF 为�
 | P0629-13 | `MADV_NOHUGEPAGE` | 同号 `src` |
 | P0629-14 | `MADV_DONTDUMP` | 同号 `src`；提取器错分代码围栏 |
 | P0629-15 | `MADV_DODUMP` | 同号 `src` |
+
+## PDF 物理页 630
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0630-01 | `MADV_COLD` | 同号 `src` |
+| P0630-02 | `MADV_PAGEOUT` | 同号 `src` |
+| P0630-03 | `MADV_POPULATE_READ` | 同号 `src` |
+| P0630-04 | `MADV_POPULATE_WRITE` | 同号 `src`；提取器错分代码围栏 |
+| P0630-05 | `Note that in addition` | 同号 `src` |
+| P0630-06 | `The madvise() system call is implemented` | 同号 `src` |
+| P0630-07 | Listing 8-70, lines 1371–1404 | 同号 `src`；代码原文，下页续，PDF 文字层折行 |
+
+## PDF 物理页 631
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0631-01 | Listing 8-70, lines 1405–1422 | 同号 `src`；代码原文，含原书省略号 |
+| P0631-02 | `Listing 8-70: mm/madvise.c` | 同号 `src` |
+| P0631-03 | `We can see that in do_madvise()` | 同号 `src` |
+| P0631-04 | `In addition, we perform` | 同号 `src` |
+| P0631-05 | Listing 8-71, lines 1131–1150 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 632
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0632-01 | Listing 8-71, lines 1151–1170 | 同号 `src`；代码原文 |
+| P0632-02 | `Listing 8-71: mm/madvise.c` | 同号 `src` |
+| P0632-03 | `This ensures that the specified` | 同号 `src` |
+| P0632-04 | `We then invoke madvise_need_mmap_write()` | 同号 `src` |
+| P0632-05 | Listing 8-72, lines 45–60 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 633
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0633-01 | Listing 8-72, lines 61–67 | 同号 `src`；代码原文 |
+| P0633-02 | `Listing 8-72: mm/madvise.c` | 同号 `src` |
+| P0633-03 | `In order to be conservative` | 同号 `src` |
+| P0633-04 | `Once we've determined` | 同号 `src` |
+| P0633-05 | Listing 8-73, lines 1193–1222 | 同号 `src`；代码原文，下页续；PDF 文字层折行 |
+
+## PDF 物理页 634
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0634-01 | Listing 8-73, lines 1223–1250 | 同号 `src`；代码原文 |
+| P0634-02 | `Listing 8-73: mm/madvise.c` | 同号 `src` |
+| P0634-03 | `The madvise_walk_vmas() function iterates` | 同号 `src` |
+| P0634-04 | `We start by using find_vma_prev()` | 同号 `src` |
+| P0634-05 | `If the start address exceeds` | 同号 `src` |
+| P0634-06 | `We then enter a loop` | 同号 `src` |
+| P0634-07 | `If no VMA can be found` | 同号 `src` |
+| P0634-08a | `Since find_vma_prev()` (first part) | 同号 `src`；下页续同一段 |
+
+## PDF 物理页 635
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0634-08b | `the specified address` | 同号 `src`；接续上页同一段 |
+| P0635-01 | `madvise_walk_vmas() addresses this` | 同号 `src` |
+| P0635-02 | `We then set tmp` | 同号 `src` |
+| P0635-03 | `Note that we pass` | 同号 `src` |
+| P0635-04 | `At this point we reset` | 同号 `src` |
+| P0635-05 | `Since the prev value` | 同号 `src` |
+| P0635-06 | `We check whether we have completed` | 同号 `src` |
+| P0635-07 | `Finally, we either use prev` | 同号 `src` |
+| P0635-08 | `For more on VMA traversal` | 同号 `src` |
+| P0635-09 | `The only other function` | 同号 `src` |
+| P0635-10 | Listing 8-74, lines 987–1001 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 636
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0636-01 | Listing 8-74, lines 1002–1048 | 同号 `src`；代码原文，下页续 |
+
+## PDF 物理页 637
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0637-01 | Listing 8-74, lines 1049–1079 | 同号 `src`；代码原文 |
+| P0637-02 | `Listing 8-74: mm/madvise.c` | 同号 `src` |
+| P0637-03 | `We won't examine the details` | 同号 `src` |
+| P0637-04 | Listing 8-75, lines 133–140 | 同号 `src`；代码原文，下页续，PDF 文字层折行 |
+
+## PDF 物理页 638
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0638-01 | Listing 8-75, lines 141–186 | 同号 `src`；代码原文，下页续，PDF 文字层折行 |
+
+## PDF 物理页 639
+
+| 单元 | 原文起始／内容 | 译文位置 |
+|---|---|---|
+| P0639-01 | Listing 8-75, lines 187–192 | 同号 `src`；代码原文 |
+| P0639-02 | `Listing 8-75: mm/madvise.c` | 同号 `src` |
+| P0639-03 | `The madvise_update_vma() function assumes` | 同号 `src` |
+| P0639-04 | `Otherwise, we need to determine` | 同号 `src` |
+| P0639-05 | `The merging of the VMA` | 同号 `src`；原书 `Listing ??` 占位符照录待复核 |
+| P0639-06 | `At this stage we have explored` | 同号 `src` |

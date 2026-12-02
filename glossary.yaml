@@ -46,6 +46,8 @@ terms:
   write faulting: 写入缺页
   reverse mapping: 反向映射
   page cache: 页缓存
+  xarray: 可扩展数组
+  superblock: 超级块
   writeback: 回写
   dirty page: 脏页
   dirty throttling: 脏页写入限速

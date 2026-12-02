@@ -4134,3 +4134,517 @@ int madvise(void *addr, size_t length, int advice);
 
 <!-- src: P0629-15 -->
 - `MADV_DODUMP`：撤销 `MADV_DONTDUMP` 的效果；不过，对于带有 `VM_SPECIAL` 位图中标志的非 hugetlb VMA，这项操作无效。
+
+<!-- page: 630 -->
+
+<!-- src: P0630-01 -->
+- `MADV_COLD`：使内存范围中的页失活，因此在内存压力下它们更可能很快被回收。该标志用于标记近期不太可能使用的内存。
+
+<!-- src: P0630-02 -->
+- `MADV_PAGEOUT`：比 `MADV_COLD` 更强；立即直接回收该范围中的内存。
+
+<!-- src: P0630-03 -->
+- `MADV_POPULATE_READ`：通过 GUP 函数 `faultin_vma_page_range()` 立即对内存范围触发缺页异常，在触及内存时不对其写入，即不会触发写时复制。
+
+<!-- src: P0630-04; extractor split prose across code fence -->
+- `MADV_POPULATE_WRITE`：类似于 `MADV_POPULATE_READ`，但会触发写入缺页异常，即在需要时发生写时复制。
+
+<!-- src: P0630-05 -->
+注意，除 `madvise()` 系统调用外，还有 `process_madvise()` 系统调用，允许对远程进程提供内存使用建议。
+
+<!-- src: P0630-06 -->
+`madvise()` 系统调用由 `madvise()` 实现，`process_madvise()` 系统调用由 `process_madvise()` 实现。两者最终都调用 `do_madvise()`，如清单 8-70 所示（省略不属于本书讨论范围的块设备热插拔和内存故障逻辑，也省略与 x86-64 无关的地址标记去除操作）。
+
+<!-- src: P0630-07; Listing 8-70 begins; exact source code; PDF text layer wraps signature -->
+```text
+1371 int do_madvise(struct mm_struct *mm, unsigned long start, size_t len_in, int
+behavior)
+1372 {
+1373          unsigned long end;
+1374          int error;
+1375          int write;
+1376          size_t len;
+...
+1381          if (!madvise_behavior_valid(behavior))
+1382                  return -EINVAL;
+1383
+1384          if (!PAGE_ALIGNED(start))
+1385                  return -EINVAL;
+1386          len = PAGE_ALIGN(len_in);
+1387
+1388          /* Check to see whether len was rounded up from small -ve to zero */
+1389          if (len_in && !len)
+1390                  return -EINVAL;
+1391
+1392          end = start + len;
+1393          if (end < start)
+1394                  return -EINVAL;
+1395
+1396          if (end == start)
+1397                  return 0;
+...
+1404          write = madvise_need_mmap_write(behavior);
+```
+
+<!-- page: 631 -->
+
+<!-- src: P0631-01; Listing 8-70 continued; exact source code -->
+```text
+1405          if (write) {
+1406                  if (mmap_write_lock_killable(mm))
+1407                          return -EINTR;
+1408          } else {
+1409                  mmap_read_lock(mm);
+1410           }
+...
+1413          error = madvise_walk_vmas(mm, start, end, behavior,
+1414                          madvise_vma_behavior);
+...
+1416          if (write)
+1417                  mmap_write_unlock(mm);
+1418           else
+1419                  mmap_read_unlock(mm);
+1420
+1421          return error;
+1422 }
+```
+
+<!-- src: P0631-02 -->
+清单 8-70：`mm/madvise.c`：`do_madvise()`
+
+<!-- src: P0631-03 -->
+可以看到，无论请求执行哪种操作，`do_madvise()`（清单 8-70）都会通过 `madvise_behavior_valid()`（见清单 8-71）确认该行为有效，并检查起始地址按页对齐；任一检查失败都返回错误码 `EINVAL`。
+
+<!-- src: P0631-04 -->
+此外，函数还检查指定范围的值是否大到可能溢出；如果范围为空，就直接报告操作成功。
+
+<!-- src: P0631-05; Listing 8-71 begins; exact source code -->
+```text
+1131 static bool
+1132 madvise_behavior_valid(int behavior)
+1133 {
+1134          switch (behavior) {
+1135          case MADV_DOFORK:
+1136          case MADV_DONTFORK:
+1137          case MADV_NORMAL:
+1138          case MADV_SEQUENTIAL:
+1139          case MADV_RANDOM:
+1140          case MADV_REMOVE:
+1141          case MADV_WILLNEED:
+1142          case MADV_DONTNEED:
+1143          case MADV_DONTNEED_LOCKED:
+1144          case MADV_FREE:
+1145          case MADV_COLD:
+1146          case MADV_PAGEOUT:
+1147          case MADV_POPULATE_READ:
+1148          case MADV_POPULATE_WRITE:
+1149 #ifdef CONFIG_KSM
+1150          case MADV_MERGEABLE:
+```
+
+<!-- page: 632 -->
+
+<!-- src: P0632-01; Listing 8-71 continued; exact source code -->
+```text
+1151          case MADV_UNMERGEABLE:
+1152 #endif
+1153 #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+1154          case MADV_HUGEPAGE:
+1155          case MADV_NOHUGEPAGE:
+1156 #endif
+1157          case MADV_DONTDUMP:
+1158          case MADV_DODUMP:
+1159          case MADV_WIPEONFORK:
+1160          case MADV_KEEPONFORK:
+1161 #ifdef CONFIG_MEMORY_FAILURE
+1162          case MADV_SOFT_OFFLINE:
+1163          case MADV_HWPOISON:
+1164 #endif
+1165                  return true;
+1166
+1167          default:
+1168                  return false;
+1169           }
+1170 }
+```
+
+<!-- src: P0632-02 -->
+清单 8-71：`mm/madvise.c`：`madvise_behavior_valid()`
+
+<!-- src: P0632-03 -->
+这既能确认指定的 `madvise` 标志有效（即内核认识该标志），也能保证：若标志依赖特定功能，则该功能已在内核配置中启用。
+
+<!-- src: P0632-04 -->
+随后调用 `madvise_need_mmap_write()`，判断执行该操作是否需要以写方式获取 `struct mm_struct->mmap_lock` 读写信号量。其余操作只需以读方式获取这把锁，以保证遍历期间 VMA 保持稳定（关于这把关键的锁，详见第 4 章 4.3.4 节）。清单 8-72 将考察该函数。
+
+<!-- src: P0632-05; Listing 8-72 begins; exact source code -->
+```text
+45  /*
+46   * Any behaviour which results in changes to the vma->vm_flags needs to
+47   * take mmap_lock for writing. Others, which simply traverse vmas, need
+48   * to only take it for reading.
+49   */
+50  static int madvise_need_mmap_write(int behavior)
+51  {
+52          switch (behavior) {
+53          case MADV_REMOVE:
+54          case MADV_WILLNEED:
+55          case MADV_DONTNEED:
+56          case MADV_DONTNEED_LOCKED:
+57          case MADV_COLD:
+58          case MADV_PAGEOUT:
+59          case MADV_FREE:
+60          case MADV_POPULATE_READ:
+```
+
+<!-- page: 633 -->
+
+<!-- src: P0633-01; Listing 8-72 continued; exact source code -->
+```text
+61          case MADV_POPULATE_WRITE:
+62                  return 0;
+63          default:
+64                  /* be safe, default to 1. list exceptions explicitly */
+65                  return 1;
+66           }
+67  }
+```
+
+<!-- src: P0633-02 -->
+清单 8-72：`mm/madvise.c`：`madvise_need_mmap_write()`
+
+<!-- src: P0633-03 -->
+为谨慎起见，并避免在加锁不足的情况下执行写操作，除非某项命令被明确列入只需读锁的白名单（如这里列出的命令），否则该函数默认要求写锁。
+
+<!-- src: P0633-04 -->
+确定所需锁类型后，函数获取相应的锁，再通过 `madvise_walk_vmas()` 执行请求的行为（见清单 8-73）。后者又调用 `madvise_vma_behavior()` 逐个访问 VMA，并执行所需操作。
+
+<!-- src: P0633-05; Listing 8-73 begins; exact source code; PDF text layer wraps signature -->
+```text
+1193 static
+1194 int madvise_walk_vmas(struct mm_struct *mm, unsigned long start,
+1195                        unsigned long end, unsigned long arg,
+1196                        int (*visit)(struct vm_area_struct *vma,
+1197                                     struct vm_area_struct **prev, unsigned long
+start,
+1198                                     unsigned long end, unsigned long arg))
+1199 {
+1200          struct vm_area_struct *vma;
+1201          struct vm_area_struct *prev;
+1202          unsigned long tmp;
+1203          int unmapped_error = 0;
+1204
+1205           /*
+1206           * If the interval [start,end) covers some unmapped address
+1207           * ranges, just ignore them, but return -ENOMEM at the end.
+1208           * - different from the way of handling in mlock etc.
+1209            */
+1210          vma = find_vma_prev(mm, start, &prev);
+1211          if (vma && start > vma->vm_start)
+1212                  prev = vma;
+1213
+1214          for (;;) {
+1215                  int error;
+1216
+1217                  /* Still start < end. */
+1218                  if (!vma)
+1219                          return -ENOMEM;
+1220
+1221                  /* Here start < (end|vma->vm_end). */
+1222                  if (start < vma->vm_start) {
+```
+
+<!-- page: 634 -->
+
+<!-- src: P0634-01; Listing 8-73 continued; exact source code -->
+```text
+1223                          unmapped_error = -ENOMEM;
+1224                          start = vma->vm_start;
+1225                          if (start >= end)
+1226                                  break;
+1227                    }
+1228
+1229                  /* Here vma->vm_start <= start < (end|vma->vm_end) */
+1230                  tmp = vma->vm_end;
+1231                  if (end < tmp)
+1232                          tmp = end;
+1233
+1234                  /* Here vma->vm_start <= start < tmp <= (end|vma->vm_end). */
+1235                  error = visit(vma, &prev, start, tmp, arg);
+1236                  if (error)
+1237                          return error;
+1238                  start = tmp;
+1239                  if (prev && start < prev->vm_end)
+1240                          start = prev->vm_end;
+1241                  if (start >= end)
+1242                          break;
+1243                  if (prev)
+1244                          vma = prev->vm_next;
+1245                  else    /* madvise_remove dropped mmap_lock */
+1246                          vma = find_vma(mm, start);
+1247           }
+1248
+1249          return unmapped_error;
+1250 }
+```
+
+<!-- src: P0634-02 -->
+清单 8-73：`mm/madvise.c`：`madvise_walk_vmas()`
+
+<!-- src: P0634-03 -->
+`madvise_walk_vmas()` 遍历指定范围内的所有 VMA，对每个 VMA 执行 `visit()` 函数。如果在任何阶段发现空隙，就将最终返回的错误值设为 `ENOMEM`，但仍会对范围内全部有效 VMA 执行操作。
+
+<!-- src: P0634-04 -->
+首先使用 `find_vma_prev()` 找到第一个 `struct vm_area_struct->vm_end` 大于 `start` 的 VMA，并找出它前面的 VMA（如果存在）。
+
+<!-- src: P0634-05 -->
+如果起始地址超过所找到 VMA 的起点，就将 `prev` 设为同一个 VMA，因为 `prev` 用于跟踪范围起点之前的第一个 VMA。
+
+<!-- src: P0634-06 -->
+然后进入循环，在遍历指定范围内的各个 VMA 时不断更新 `start`。
+
+<!-- src: P0634-07 -->
+若找不到 VMA，就表示 `start` 已超过已映射 VMA 的范围，因而后面不可能还有可考察的 VMA；函数直接返回 `ENOMEM` 并退出。
+
+<!-- src: P0634-08a; paragraph continues on next physical page -->
+由于 `find_vma_prev()`（以及它调用的 `find_vma()`；后者见第 4 章清单 4-24）找到的是第一个终点超过
+
+<!-- page: 635 -->
+
+<!-- src: P0634-08b; continuation of previous paragraph -->
+指定地址的 VMA，因此返回的 VMA 起点可能位于该地址之后。
+
+<!-- src: P0635-01 -->
+`madvise_walk_vmas()` 会检查这种情况：由于范围跨过了一个空隙，它将错误状态记为 `ENOMEM`，并把 `start` 重设为该 VMA 的起点。若该起点已超过指定范围的终点，就说明范围无效，而且后面没有更多 VMA 可考察，于是退出。
+
+<!-- src: P0635-02 -->
+接下来把 `tmp` 设为当前 VMA 的终点与指定范围的终点中较小的一个，从而得到该 VMA 中需要应用 `visit()` 的范围，然后调用它。若这一操作发生错误，就返回相应错误值。
+
+<!-- src: P0635-03 -->
+注意，函数会传入一个指向 `prev` 的指针；如果调用方使用这一参数，`prev` 就会被更新。
+
+<!-- src: P0635-04 -->
+此时将 `start` 重设为 `tmp`。`tmp` 是当前所考察 VMA 的独占上界，因此指向刚考察完的 VMA 终点之后的位置。
+
+<!-- src: P0635-05 -->
+由于调用方可能更新 `prev`，将其设为刚考察的 VMA，而且 VMA 合并可能将该 VMA 与后继 VMA 合为一体，因此必须考虑 `start` 落在 `prev` 终点之前的情形；若发生这种情况，就把 `start` 调整到该 VMA 的独占终点。
+
+<!-- src: P0635-06 -->
+接着检查遍历是否已经完成：若 `start` 等于或超过 `end`，就退出循环。
+
+<!-- src: P0635-07 -->
+最后，若 `prev` 存在，就用它找到下一个待考察的 VMA；否则调用 `find_vma()`（见清单 4-24）寻找下一个 VMA。
+
+<!-- src: P0635-08 -->
+有关 VMA 遍历的更多内容，参见第 4 章 4.4.5 节。由 `madvise()` 系统调用使用时，`madvise_walk_vmas()` 的 `visit` 参数设为 `madvise_vma_behavior()`；清单 8-74 将考察它。
+
+<!-- src: P0635-09 -->
+还可能传给 `madvise_walk_vmas()` 的另一个函数是 `madvise_vma_anon_name()`；不过，它由设置了 `PR_SET_VMA_ANON_NAME` 的 `prctl()` 调用，因此不在这里的讨论范围内。
+
+<!-- src: P0635-10; Listing 8-74 begins; exact source code -->
+```text
+987  /*
+988   * Apply an madvise behavior to a region of a vma.  madvise_update_vma
+989   * will handle splitting a vm area into separate areas, each area with its own
+990   * behavior.
+991   */
+992  static int madvise_vma_behavior(struct vm_area_struct *vma,
+993                                  struct vm_area_struct **prev,
+994                                  unsigned long start, unsigned long end,
+995                                  unsigned long behavior)
+996  {
+997          int error;
+998          struct anon_vma_name *anon_name;
+999          unsigned long new_flags = vma->vm_flags;
+1000
+1001          switch (behavior) {
+```
+
+<!-- page: 636 -->
+
+<!-- src: P0636-01; Listing 8-74 continued; exact source code -->
+```text
+1002          case MADV_REMOVE:
+1003                  return madvise_remove(vma, prev, start, end);
+1004          case MADV_WILLNEED:
+1005                  return madvise_willneed(vma, prev, start, end);
+1006          case MADV_COLD:
+1007                  return madvise_cold(vma, prev, start, end);
+1008          case MADV_PAGEOUT:
+1009                  return madvise_pageout(vma, prev, start, end);
+1010          case MADV_FREE:
+1011          case MADV_DONTNEED:
+1012          case MADV_DONTNEED_LOCKED:
+1013                  return madvise_dontneed_free(vma, prev, start, end, behavior);
+1014          case MADV_POPULATE_READ:
+1015          case MADV_POPULATE_WRITE:
+1016                  return madvise_populate(vma, prev, start, end, behavior);
+1017          case MADV_NORMAL:
+1018                  new_flags = new_flags & ~VM_RAND_READ & ~VM_SEQ_READ;
+1019                  break;
+1020          case MADV_SEQUENTIAL:
+1021                  new_flags = (new_flags & ~VM_RAND_READ) | VM_SEQ_READ;
+1022                  break;
+1023          case MADV_RANDOM:
+1024                  new_flags = (new_flags & ~VM_SEQ_READ) | VM_RAND_READ;
+1025                  break;
+1026          case MADV_DONTFORK:
+1027                  new_flags |= VM_DONTCOPY;
+1028                  break;
+1029          case MADV_DOFORK:
+1030                  if (vma->vm_flags & VM_IO)
+1031                          return -EINVAL;
+1032                  new_flags &= ~VM_DONTCOPY;
+1033                  break;
+1034          case MADV_WIPEONFORK:
+1035                  /* MADV_WIPEONFORK is only supported on anonymous memory. */
+1036                  if (vma->vm_file || vma->vm_flags & VM_SHARED)
+1037                          return -EINVAL;
+1038                  new_flags |= VM_WIPEONFORK;
+1039                  break;
+1040          case MADV_KEEPONFORK:
+1041                  new_flags &= ~VM_WIPEONFORK;
+1042                  break;
+1043          case MADV_DONTDUMP:
+1044                  new_flags |= VM_DONTDUMP;
+1045                  break;
+1046          case MADV_DODUMP:
+1047                  if (!is_vm_hugetlb_page(vma) && new_flags & VM_SPECIAL)
+1048                          return -EINVAL;
+```
+
+<!-- page: 637 -->
+
+<!-- src: P0637-01; Listing 8-74 continued; exact source code -->
+```text
+1049                  new_flags &= ~VM_DONTDUMP;
+1050                  break;
+1051          case MADV_MERGEABLE:
+1052          case MADV_UNMERGEABLE:
+1053                  error = ksm_madvise(vma, start, end, behavior, &new_flags);
+1054                  if (error)
+1055                          goto out;
+1056                  break;
+1057          case MADV_HUGEPAGE:
+1058          case MADV_NOHUGEPAGE:
+1059                  error = hugepage_madvise(vma, &new_flags, behavior);
+1060                  if (error)
+1061                          goto out;
+1062                  break;
+1063           }
+1064
+1065          anon_name = anon_vma_name(vma);
+1066          anon_vma_name_get(anon_name);
+1067          error = madvise_update_vma(vma, prev, start, end, new_flags,
+1068                                         anon_name);
+1069          anon_vma_name_put(anon_name);
+1070
+1071 out:
+1072           /*
+1073           * madvise() returns EAGAIN if kernel resources, such as
+1074           * slab, are temporarily unavailable.
+1075            */
+1076          if (error == -ENOMEM)
+1077                  error = -EAGAIN;
+1078          return error;
+1079 }
+```
+
+<!-- src: P0637-02 -->
+清单 8-74：`mm/madvise.c`：`madvise_vma_behavior()`
+
+<!-- src: P0637-03 -->
+这里不逐一考察 `madvise_vma_behavior()` 支持的每种行为的细节。不过要注意：对于未将所请求操作全部交由辅助函数执行、而是要修改 VMA 的情况，函数调用 `madvise_update_vma()` 对 VMA 应用改动；清单 8-75 将考察它。
+
+<!-- src: P0637-04; Listing 8-75 begins; exact source code; PDF text layer wraps signature -->
+```text
+133  /*
+134   * Update the vm_flags on region of a vma, splitting it or merging it as
+135   * necessary.  Must be called with mmap_sem held for writing;
+136   * Caller should ensure anon_name stability by raising its refcount even when
+137   * anon_name belongs to a valid vma because this function might free that vma.
+138   */
+139  static int madvise_update_vma(struct vm_area_struct *vma,
+140                                struct vm_area_struct **prev, unsigned long
+start,
+```
+
+<!-- page: 638 -->
+
+<!-- src: P0638-01; Listing 8-75 continued; exact source code; PDF text layer wraps expression -->
+```text
+141                                unsigned long end, unsigned long new_flags,
+142                                struct anon_vma_name *anon_name)
+143  {
+144          struct mm_struct *mm = vma->vm_mm;
+145          int error;
+146          pgoff_t pgoff;
+147
+148          if (new_flags == vma->vm_flags && anon_vma_name_eq(anon_vma_name(vma),
+anon_name)) {
+149                  *prev = vma;
+150                  return 0;
+151           }
+152
+153          pgoff = vma->vm_pgoff + ((start - vma->vm_start) >> PAGE_SHIFT);
+154          *prev = vma_merge(mm, *prev, start, end, new_flags, vma->anon_vma,
+155                            vma->vm_file, pgoff, vma_policy(vma),
+156                            vma->vm_userfaultfd_ctx, anon_name);
+157          if (*prev) {
+158                  vma = *prev;
+159                  goto success;
+160           }
+161
+162          *prev = vma;
+163
+164          if (start != vma->vm_start) {
+165                  if (unlikely(mm->map_count >= sysctl_max_map_count))
+166                          return -ENOMEM;
+167                  error = __split_vma(mm, vma, start, 1);
+168                  if (error)
+169                          return error;
+170           }
+171
+172          if (end != vma->vm_end) {
+173                  if (unlikely(mm->map_count >= sysctl_max_map_count))
+174                          return -ENOMEM;
+175                  error = __split_vma(mm, vma, end, 0);
+176                  if (error)
+177                          return error;
+178           }
+179
+180  success:
+181           /*
+182           * vm_flags is protected by the mmap_lock held in write mode.
+183            */
+184          vma->vm_flags = new_flags;
+185          if (!vma->vm_file) {
+186                  error = replace_anon_vma_name(vma, anon_name);
+```
+
+<!-- page: 639 -->
+
+<!-- src: P0639-01; Listing 8-75 continued; exact source code -->
+```text
+187                  if (error)
+188                          return error;
+189           }
+190
+191          return 0;
+192  }
+```
+
+<!-- src: P0639-02 -->
+清单 8-75：`mm/madvise.c`：`madvise_update_vma()`
+
+<!-- src: P0639-03 -->
+`madvise_update_vma()` 假定可能发生变化的只有标志或匿名 VMA 名称，因此先检查两者是否改变；若均未改变，就没有事情要做，直接退出。
+
+<!-- src: P0639-04 -->
+否则，必须判断该 VMA 能否与紧邻其前或其后的 VMA 合并。函数先尝试合并 VMA；若合并失败，而且待修改范围并未覆盖整个 VMA，就拆分该 VMA（记住，同一 VMA 内的内存具有相同属性，因此改变标志或名称就要求建立新的 VMA）。
+
+<!-- src: P0639-05; source has Listing ?? placeholder -->
+VMA 合并由 `vma_merge()` 完成；本书从第 5 章 5.1.1 节的清单 ?? 开始考察它。VMA 拆分由 `__split_vma()` 处理；同一章的清单 5-47 和 5.1.4 节对此作了分析。
+
+<!-- src: P0639-06 -->
+至此，我们已考察 `madvise()` 系统调用实现的一般结构。为简洁起见，各种操作的详细实现尚未展开。不过，进一步分析清单 8-74 中 `madvise_vma_behavior()` 所引用的函数，就能了解这些操作各自如何实现。
