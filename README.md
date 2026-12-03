@@ -1,107 +1,41 @@
-# The Linux Memory Manager 个人学习翻译工程
+# The Linux Memory Manager 中文技术精译
 
-本项目复用 `../translation` 的 PyMuPDF 提取、Ollama 翻译、断点续传、失败重试、进度统计、章节合并及完整性审计代码，并针对本地 Early Access PDF 调整。仅供个人学习。
+本仓库保存 Lorenzo Stoakes《The Linux Memory Manager》Early Access PDF 的个人学习译本，用于 Linux 内存管理与源码研究。V2.0 是当前稳定阅读版；不作出版级质量认证，也不公开发布译本。
 
-本 PDF 实测 **1300 个物理页、14 章**。第一章为物理页 **16–19**（正文在 16–18，第 19 页为空白页）。详细结构见 [PDF 结构报告](reports/pdf-structure.md)。所有命令中的页码都是从 1 开始的 PDF 物理页码。
+## 阅读入口
 
-## 环境
+- [V2.0 完整 Markdown 译本](refined/The-Linux-Memory-Manager-V2.0.md)：包含卷首内容、原书目录、十四章及章节导航。
+- [分章节译文](refined/)：`00-front-matter.md` 和 `01-*.md` 至 `14-*.md`，适合按章阅读和定位勘误。
+- [最终验收报告](refined/reports/v2-final-acceptance.md)：覆盖、缺陷处理、抽样方法及已知局限。
+- [逐页覆盖清单](refined/reports/v2-page-coverage.csv)、[逐源单元覆盖清单](refined/reports/v2-source-unit-coverage.csv)和[30 单元语义抽查记录](refined/reports/v2-semantic-sample.md)。
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
+完整译本顶部有十四章导航；正文中的 `<!-- page: ... -->` 是 PDF 物理页码，`<!-- src: ... -->` 对应 [源单元映射表](refined/source-map/)。图片使用 `../images/` 相对路径，因此应保留 `refined/` 与 `images/` 的相对位置阅读。
 
-历史模型配置：`http://192.168.1.141:11434/api/chat`、`qwen3.8:latest`、`think=false`、`temperature=0.1`、`timeout=600`、`chunk-size=8000`、`workers=1`。执行前先验证当前服务，不应假定历史地址仍可达：
+## 内容与质量边界
 
-Ollama 后端直接连接所配置的服务地址，不继承 `HTTP_PROXY` 等代理变量；OpenAI 后端仍使用环境中的代理设置。
+本地 PDF 共 1300 个物理页。V2.0 覆盖卷首和十四章，登记 10,288 个源单元。章节、页标记、清单／图／表编号及图片路径已完成结构检查；译写原则见 [高保真技术精译规范](TRANSLATION_STANDARD.md)。本次最终语义审计直接对照 PDF 抽查了十四章共 **30 个源单元**，约占 0.29%。这不是全书逐句语义审校，不能据此宣称全文完全准确或达到出版级质量。
 
-```bash
-python translate.py check-api --backend ollama
-```
+最终验收中发现的卷首目录覆盖缺口（P0）、两条清单图注及一条空白页提取说明（P2）均已修复。当前唯一待人工裁定的译法差异是普通名词 `folio`：术语表规定“页簇”，第 2 章部分叙述保留英文，后续章节主要使用“页簇”；代码标识符始终保留英文。具体位置和建议见[验收报告的术语部分](refined/reports/v2-final-acceptance.md#语义抽查与术语)。稳定版暂不作无上下文批量替换。
 
-可通过全局参数 `--base-url`、`--model`、`--timeout` 或环境变量 `TRANSLATOR_BASE_URL`、`TRANSLATOR_MODEL` 覆盖。全局参数须写在子命令之前。
+原书目录列出印刷第 1287 页的索引，但本地 PDF 在印刷第 1285 页、物理页 1300 结束，**索引正文不在源文档中**。这属于源文档局限，不是译文遗漏；本仓库不自行生成原著索引。原著其余疑似笔误、矛盾和占位交叉引用按原文处理，记录在各章[检查报告](refined/reports/)与[源单元映射表](refined/source-map/)中。代码和图表内容没有完成全书逐行或逐项人工复核。
 
-## 第一章试译
+## 文件结构
 
-可用 `scripts/trial-chapter1.sh` 一次执行依赖检查、API 检查、第一章提取、试译、局部审计和进度查看。
+| 路径 | 用途 |
+|---|---|
+| `refined/The-Linux-Memory-Manager-V2.0.md` | V2.0 完整阅读版 |
+| `refined/00-*.md`、`refined/01-*.md` 至 `refined/14-*.md` | 卷首及十四章分章译文 |
+| `refined/source-map/` | 英文源单元与译文编号对应关系 |
+| `refined/reports/` | 分章审计、覆盖清单与最终验收报告 |
+| `images/` | 译文引用的图片及原页快照 |
+| `glossary.yaml` | 技术术语表 |
+| `output/` | V1.0 历史译文；V2.0 不覆盖 |
+| `work/`、`logs/` | 本地提取与运行材料，不纳入版本提交 |
 
-本地试译已完成：`qwen3.8:latest` 的 `/api/chat` 检查成功，`think=false`，未返回推理内容。第一章 16–19 页合为 1 个源块，翻译请求耗时 19.78 秒，输入 1756 tokens、输出 986 tokens，失败和重试均为 0。已对照 PDF 原页核对 4 个页标记、1.1–1.3 节标题、第 1–14 章概览及第 19 页异常标记，并修正术语首现处理和个别译法。自动化测试为 39 项通过。译文见 `output/01-introduction.md`。
+## 后续勘误
 
-```bash
-python inspect_book.py
-python translate.py inspect
-python translate.py extract --pages 16-19
-python translate.py translate --chapter 1 --backend ollama --workers 1 --chunk-size 8000
-python translate.py audit --pages 16-19 --destination reports/chapter1-audit.md --semantic-destination reports/chapter1-semantic.md
-python translate.py status
-python -m pytest -q
-```
+发现问题时，请记录 PDF **物理页码**、`src` 编号、英文原文、现有译文、问题原因和建议改法。可先查对应的分章译文与 `refined/source-map/`，确认后局部修正，并同步更新完整阅读版、相关映射和审计记录。原著自身的疑点请标明“待人工复核”，不要直接替作者改写。V1.0 `output/` 保持不变。
 
-复核译文时逐页对照 `work/pages/page-0016.md` 至 `page-0019.md`、`output/01-introduction.md` 和原 PDF，尤其检查标题 1.1–1.3、跨页段落、术语及第 19 页异常标记。`reports/pdf-structure.md` 是可公开的元数据报告；`inspect_book.py` 会再生成 PyMuPDF 的逐页统计。本项目只自动运行了第一章试译，全书翻译尚未启动。
+## 版本与提交
 
-## 后续全书操作
-
-第一章试译通过后，先执行 `python translate.py extract`，再登记全书源块；当前项目已完成这两步。用以下脚本在 tmux 中从登记断点启动或恢复：
-
-```bash
-scripts/start-full-book.sh
-```
-
-脚本调用 `scripts/run-full-book.sh`，仅为该翻译进程把 `192.168.1.141` 加入 `NO_PROXY`/`no_proxy`，不修改系统代理。模型参数为 Ollama `qwen3.8:latest`、`think=false`、temperature 0.1、timeout 600 秒、workers 1、chunk-size 8000；结束时生成失败报告、合并译文与全书审计。会话名、进程信息及日志路径保存在 `logs/full-book-session.json`。每块成功后更新章节文件。
-
-日常操作（会话名从 `logs/full-book-session.json` 读取）：
-
-```bash
-lmm_session_name="$(.venv/bin/python -c 'import json; print(json.load(open("logs/full-book-session.json"))["session"])')"
-python translate.py status
-tmux list-sessions
-tail -f "logs/${lmm_session_name}.log"
-tmux kill-session -t "$lmm_session_name"
-scripts/start-full-book.sh
-NO_PROXY=192.168.1.141 no_proxy=192.168.1.141 python translate.py --base-url http://192.168.1.141:11434 retry-failed --backend ollama --workers 1 --chunk-size 8000
-NO_PROXY=192.168.1.141 no_proxy=192.168.1.141 python translate.py --base-url http://192.168.1.141:11434 repair-failed --backend ollama
-python translate.py failed-report
-python translate.py merge
-python translate.py audit
-```
-
-终止 tmux 会话后，正在请求的块会在下一次启动时从断点恢复。`retry-failed` 仅对最终失败块重新请求；`repair-failed` 使用按页、按段落的保护策略补译。完整性审计须在翻译和补译全部结束后运行。
-
-最终失败块可单独在 tmux 中修复，不会请求已经完成的分块：
-
-```bash
-scripts/start-failed-repair.sh
-.venv/bin/python translate.py status
-cat logs/failed-repair-session.json
-```
-
-该脚本使用 Ollama `qwen3.8:latest`、`think=false`、temperature 0.1、timeout 600 秒、workers 1 和每次请求最多 2 次重试。任务结束后会生成失败报告、重建章节、合并全书并运行审计。`status.task_state` 分为 `running`、`completed`、`completed_with_failures`、`stopped`；未运行或修复任务运行时不显示全书 ETA。审计发现可证明的引用标签或技术标识符笔误时，可运行以下无需模型推理的定点修正脚本，然后重新合并与审计：
-
-```bash
-PYTHONPATH=. .venv/bin/python scripts/fix-cross-reference-labels.py
-PYTHONPATH=. .venv/bin/python scripts/fix-audited-identifiers.py
-.venv/bin/python translate.py merge
-.venv/bin/python translate.py audit
-```
-
-底层命令如下，供需要绕开脚本时使用：
-
-```bash
-python translate.py translate-all --backend ollama --workers 1 --chunk-size 8000
-python translate.py resume --backend ollama --workers 1 --chunk-size 8000
-python translate.py retry-failed --backend ollama --workers 1 --chunk-size 8000
-python translate.py failed-report
-python translate.py status
-python translate.py merge
-python translate.py audit
-```
-
-`translate-all` 会补齐提取并续译未完成页面；`resume` 直接使用已登记源块；`retry-failed` 只重试最终失败块。`work/progress.json` 保存每块的状态、页码、校验值、重试和性能统计。`audit` 是全书审计，试译阶段运行会因其余页面尚未登记而报告覆盖失败。失败块修复和确定性代码恢复可分别用 `repair-failed`、`restore-code-blocks`。
-
-## 文件与质量
-
-- `glossary.yaml` 是 Linux 内核内存管理术语表。C 代码、汇编、符号名、路径和命令必须保留。
-- `work/` 保存提取结果、源块、进度和分块译文；`output/` 保存章节译文；`images/` 保存嵌入位图及矢量图页快照；`logs/` 保存错误日志。
-- 原文 PDF、提取内容、图片、日志与完整译文都被 `.gitignore` 排除，避免进入公开仓库。
-- PDF 的表格、公式、脚注、跨页段落及矢量图需要人工对照。低文本页保留页标记和提取异常标记，不会静默丢弃。
+原始版权 PDF、`work/`、日志、缓存、备份和临时文件由 `.gitignore` 排除；`refined/`、`images/` 及审计材料属于本地版本管理范围。提交前查看 `git status` 和暂存差异，避免带入无关文件。`v2.0.0` Tag 需人工确认后在本地创建；本项目不自动推送远程仓库，也不公开发布译本。

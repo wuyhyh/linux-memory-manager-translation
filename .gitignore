@@ -2,6 +2,11 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.coverage*
+htmlcov/
 *.py[cod]
 
 # IDE configuration
@@ -9,7 +14,7 @@ __pycache__/
 .vscode/
 
 # Original books
-*.pdf
+*.[Pp][Dd][Ff]
 
 # Intermediate translation data
 work/
@@ -18,17 +23,27 @@ work/
 logs/
 backups/
 benchmarks/
+*.log
 
 # Temporary files
 *.tmp
 *.swp
 *.bak
+*.backup
+*.orig
+*.rej
+*~
+tmp/
+temp/
+.env
+.env.*
 
 # Operating system files
 .DS_Store
 Thumbs.db
 
 # Translation deliverables are tracked:
+# refined/
 # output/
 # images/
 # reports/

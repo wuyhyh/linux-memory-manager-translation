@@ -2616,8 +2616,9 @@ protection: (0, 0, 0, 0, 0)
 3999            */
 4000          if (free_pages <= min + z->lowmem_reserve[highest_zoneidx])
 4001                  return false;
-Listing 2-41: mm/page_alloc.c: Excerpt from __zone_watermark_ok()
 ```
+
+清单 2-41：`mm/page_alloc.c` 中 `__zone_watermark_ok()` 的节选。
 
 <!-- src: P0071-02 -->
 这是由 `zone_watermark_fast()` 调用的——按原文表述，如果空闲页数超过这个值，就不允许分配，如清单 2-58 所示。
@@ -2626,8 +2627,9 @@ Listing 2-41: mm/page_alloc.c: Excerpt from __zone_watermark_ok()
 ```text
 4060                  if (usable_free > mark + z->lowmem_reserve[highest_zoneidx])
 4061                          return true;
-Listing 2-42: mm/page_alloc.c: Excerpt from zone_watermark_fast()
 ```
+
+清单 2-42：`mm/page_alloc.c` 中 `zone_watermark_fast()` 的节选。
 
 <!-- src: P0071-04 -->
 在这两种情况下，都是用 `highest_zoneidx` 的值索引 `lowmem_reserve[]`，以指明分配请求原本针对的内存区。

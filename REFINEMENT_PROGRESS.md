@@ -2,7 +2,15 @@
 
 更新：2026-12-03（Asia/Shanghai）。本文件供全新 Codex 会话恢复工作；开始任务前同时读取 `AGENTS.md`、`TRANSLATION_STANDARD.md`、`glossary.yaml`。
 
-## 当前阶段：第 14 章已完成并审计；本次授权范围已结束
+## 当前阶段：V2.0 个人学习稳定版工程收尾
+
+- 本次依据 PDF 检查物理页 1–1300，补齐原先遗漏的卷首目录页 6、8–15；页 5、7 仅有运行页眉。卷首和十四章合计 10,288 个源单元，逐页／逐单元覆盖清单见 `refined/reports/v2-page-coverage.csv` 与 `refined/reports/v2-source-unit-coverage.csv`。
+- 独立完整译本已生成：`refined/The-Linux-Memory-Manager-V2.0.md`。十四章导航、1300 个连续页标记、153 个图片相对路径和代码围栏配对已检查；`output/` 未修改，未创建 Git Tag。
+- 语义抽查直接对照 PDF，30 个源单元、覆盖十四章。此次发现并修复 1 项 P0（目录覆盖）和 3 项 P2（两条清单图注、一个空白页提取说明）；未发现可证实的 P1。跨章 `folio`／“页簇”表达差异作为 1 项未决 P2 记录。抽查不是全书逐句审校。
+- 完整结论、章节数量、样本和局限见 `refined/reports/v2-final-acceptance.md` 与 `refined/reports/v2-semantic-sample.md`。本 PDF 终页为物理页 1300；目录所列印刷第 1287 页索引正文不在此 PDF 中，附录和参考文献正文亦未见。
+- **工程收尾／下一步：**本次验收文件均已保存，README 已整理为 V2.0 阅读入口。该版本定位为个人技术学习和源码研究使用的稳定版，不宣称出版级质量。人工可按勘误记录处理原著疑点与 `folio` 术语差异，并决定是否在本地创建 `v2.0.0` Tag；不自动推送或公开发布。不得将当前 30 单元抽查称作全书逐句语义验收。
+
+## 历史阶段：第 14 章已完成并审计
 
 - 第 13 章已完成并审计，章末为 PDF 物理页 1231、`P1231-01`；检查报告见 `refined/reports/chapter-13-review.md`。本次用户授权第 14 章物理页 1232–1300，起点为 `P1232-01`，完成整章审计后停止，不进行全书合并、全书审计或正式发布。
 - 第 14 章物理页 1232–1234 已依据 PDF 原页独立译写，保存于 `refined/14-practical-memory-management.md`，对应表同步保存于 `refined/source-map/14-practical-memory-management.md`。代表性逐句查漏覆盖用户接口的用途、条件与区别，以及 `free`／`free -h`／`meminfo` 原样数据；P1233-04、06 的辅助提取误把正文置入代码围栏，已据 PDF 恢复。**准确断点：物理页 1235，`P1235-01`，续 `/proc/meminfo` 清单图注。**
