@@ -32,6 +32,12 @@ terms:
   red-black tree: 红黑树
   interval tree: 区间树
   resident set size: 常驻集大小
+  proportional set size: 比例集大小
+  shared memory: 共享内存
+  transparent huge page: 透明大页
+  memory compaction: 内存紧缩
+  memory tunable: 内存可调参数
+  centisecond: 厘秒
   folio: 页簇
   page table: 页表
   page table entry: 页表项
