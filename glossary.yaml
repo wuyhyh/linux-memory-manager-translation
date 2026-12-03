@@ -73,8 +73,26 @@ terms:
   memory pressure: 内存压力
   swap: 交换空间
   swap memory: 交换内存
+  swap cache: 交换缓存
+  swap file: 交换文件
+  swap slot: 交换槽
+  swap entry: 交换条目
+  swap PTE: 交换 PTE
+  swap out: 换出
+  swap in: 换入
+  swap readahead: 交换预读
+  cluster readahead: 簇预读
+  VMA readahead: VMA 预读
   out of memory: 内存不足
   OOM killer: OOM 杀手
+  OOM victim: OOM 受害进程
+  OOM reaper: OOM 收割器
+  OOM score: OOM 评分
+  OOM score adjustment: OOM 评分调整
+  badness score: 坏度分值
+  wait queue: 等待队列
+  kernel panic: 内核恐慌
+  shrinker: 收缩器
   buddy allocator: 伙伴分配器
   slab allocator: slab 分配器
   per-CPU: 每 CPU
